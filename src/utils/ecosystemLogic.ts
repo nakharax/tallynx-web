@@ -124,8 +124,10 @@ export function simulateCappedLoss(state: SandboxState): SandboxState {
     winRatePct,
     guardrailState,
     cooldownActive: true,
-    guardrailMessage: 'The simulated trade hit its stop at -1.0R.',
-    guardrailMessageTh: 'ออเดอร์จำลองชน SL ที่ -1.0R',
+    guardrailMessage:
+      'The simulated trade hit its stop at -1.0R. Cooldown notice queued for Telegram & Browser alerts.',
+    guardrailMessageTh:
+      'ออเดอร์จำลองชน SL ที่ -1.0R ระบบแจ้งเตือนช่วงพักเทรดผ่าน Telegram และเบราว์เซอร์แล้ว',
     equityCurve: [...state.equityCurve.slice(-11), nextEquity],
     events: [
       {
@@ -161,8 +163,10 @@ export function triggerRevengeOverLot(state: SandboxState): SandboxState {
     winRatePct,
     guardrailState: 'ALERT',
     cooldownActive: true,
-    guardrailMessage: 'The simulated trade used 4× the planned lot size and closed at a loss.',
-    guardrailMessageTh: 'ออเดอร์จำลองใช้ขนาด Lot 4 เท่าของแผนและปิดขาดทุน',
+    guardrailMessage:
+      'The simulated trade used 4× the planned lot size and closed at a loss. Drawdown gauge & Telegram/Browser alert triggered.',
+    guardrailMessageTh:
+      'ออเดอร์จำลองใช้ขนาด Lot 4 เท่าของแผนและปิดขาดทุน ระบบแจ้งเตือนเกจความเสี่ยงผ่าน Telegram และเบราว์เซอร์แล้ว',
     equityCurve: [...state.equityCurve.slice(-11), nextEquity],
     events: [
       {

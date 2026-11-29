@@ -727,7 +727,7 @@ export function getAnalyticsCopy(lang: Language) {
       title: 'เดโมวิเคราะห์วินัยความเสี่ยงและบันทึก MT5 เชิงลึก',
       subtitle: 'ตัวอย่างแผนภาพแบบโต้ตอบจากชุดข้อมูลจำลอง 120 ออเดอร์ (Sample Dataset)',
       description:
-        'หน้านี้แสดงเดโมการตรวจสอบข้อมูลระดับสถาบันด้วยชุดข้อมูลตัวอย่าง 120 ออเดอร์ พร้อมตารางข้อมูลที่ค้นหาได้ แนวโน้มการถดถอยเชิงเส้น (OLS) และส่งออกไฟล์ CSV ได้ทันที — สำหรับพอร์ตจริงของคุณให้เชื่อมต่อผ่าน TallyNX Desk',
+        'หน้านี้แสดงเดโมการตรวจสอบข้อมูลด้วยชุดข้อมูลตัวอย่าง 120 ออเดอร์ พร้อมตารางข้อมูลที่ค้นหาได้ แนวโน้มการถดถอยเชิงเส้น (OLS) และส่งออกไฟล์ CSV ได้ทันที — สำหรับพอร์ตจริงของคุณให้เชื่อมต่อผ่าน TallyNX Desk',
       kpis: [
         {
           value: '120',
@@ -742,7 +742,7 @@ export function getAnalyticsCopy(lang: Language) {
         {
           value: '1,248 ms',
           label: 'เวลาซิงค์จำลองเฉลี่ย',
-          delta: 'ต่ำกว่าเกณฑ์ 1,400 ms',
+          delta: 'ค่าจำลองในชุดตัวอย่าง (< 1,400 ms)',
         },
         {
           value: '$0',
@@ -750,9 +750,9 @@ export function getAnalyticsCopy(lang: Language) {
           delta: 'Non-custodial 100%',
         },
       ],
-      matrixTitle: 'เมทริกซ์ตรวจสอบ 120 รายการตัวอย่าง (Unit Deal Matrix)',
+      matrixTitle: 'เมทริกซ์ตรวจสอบ 120 รายการ (ข้อมูลจำลอง)',
       matrixDesc:
-        'ทุกช่องสี่เหลี่ยมแทน 1 คำสั่งจากชุดข้อมูลตัวอย่าง สลับมุมมองตามสถานะวินัยหรือช่วงตลาด พร้อมตัวกรองแบบโต้ตอบ',
+        'ทุกช่องสี่เหลี่ยมแทน 1 คำสั่งจากชุดข้อมูลตัวอย่าง (ข้อมูลจำลอง) สลับมุมมองตามสถานะวินัยหรือช่วงตลาด พร้อมตัวกรองแบบโต้ตอบ',
       groupByOutcome: 'แบ่งตามวินัยความเสี่ยง',
       groupBySession: 'แบ่งตามช่วงเวลาตลาด',
       filterAll: 'ทั้งหมด (120)',
@@ -864,7 +864,7 @@ export function getAnalyticsCopy(lang: Language) {
       {
         value: '1,248 ms',
         label: 'Simulated Bridge Heartbeat',
-        delta: 'Within 1,400 ms SLA budget',
+        delta: 'Simulated sample heartbeat (< 1,400 ms)',
       },
       {
         value: '$0',
@@ -872,9 +872,9 @@ export function getAnalyticsCopy(lang: Language) {
         delta: 'Zero broker credential upload',
       },
     ],
-    matrixTitle: '120-Deal Outcome Matrix (Unit Audit)',
+    matrixTitle: '120-Deal Outcome Matrix (Unit Audit · Sample)',
     matrixDesc:
-      'Each unit square represents one executed MT5 ticket polled locally. Switch grouping mode or filter buckets to inspect where rule drift concentrates.',
+      'Each unit square represents one simulated MT5 ticket from the illustrative dataset (Sample). Switch grouping mode or filter buckets to inspect where rule drift concentrates.',
     groupByOutcome: 'Group by Adherence',
     groupBySession: 'Group by Session',
     filterAll: 'All (120)',

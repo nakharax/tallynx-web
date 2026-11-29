@@ -112,11 +112,11 @@ export const DESK_IDEAS_CATALOG: DeskIdeaItem[] = [
     priceUsd: 49,
     licensesIssued: 142,
     summary:
-      'Complete 3-TP ladder rulebook calibrated for XAUUSD London open volatility. Enforces a 1.5% daily risk cap and automatic 15-minute cooldown after Stop-Loss.',
+      'Complete 3-TP ladder rulebook calibrated for XAUUSD London open volatility. Models a 1.5% daily risk cap and 15-minute discipline cooldown timer in Desk after Stop-Loss.',
     summaryTh:
       'ชุดตั้งค่าโต๊ะเทรด 3-TP สำหรับทองคำช่วงเปิดตลาดลอนดอน คุมความเสี่ยงรายวันไม่เกิน 1.5% และตรวจกฎ Consistency ไม่เกิน 40% (ตัวอย่างโครงสร้างโต๊ะเทรด)',
     includedRules: [
-      '3-TP split (40% / 35% / 25%) with auto-breakeven shift after TP1',
+      '3-TP split (40% / 35% / 25%) with manual breakeven checklist rule after TP1',
       'Hard 40% single-day profit ceiling guard for Prop Evaluations',
       '12-Gate pre-session checklist + 15m SL tilt lockout',
     ],
@@ -158,7 +158,7 @@ export const DESK_IDEAS_CATALOG: DeskIdeaItem[] = [
     verificationMethod: 'xlsx-sha256',
     verificationProof: {
       accountMask: 'Sample · MT5 #7104••88',
-      brokerServer: 'PrimeECN-Real02',
+      brokerServer: 'SampleECN-Demo02',
       ledgerHash: 'sample-blueprint:ny-index-custom',
       verifiedDealsCount: 126,
       trackingWindowDays: 75,
@@ -212,7 +212,7 @@ export const DESK_IDEAS_CATALOG: DeskIdeaItem[] = [
     verificationMethod: 'ea-local-bridge',
     verificationProof: {
       accountMask: 'Sample · Bridge #6032••41',
-      brokerServer: 'VantageRaw-Live07',
+      brokerServer: 'SimFeed-Demo03',
       ledgerHash: 'sample-blueprint:ea-drawdown-sentinel',
       verifiedDealsCount: 312,
       trackingWindowDays: 140,
@@ -320,7 +320,7 @@ export const DESK_IDEAS_CATALOG: DeskIdeaItem[] = [
     verificationMethod: 'ea-local-bridge',
     verificationProof: {
       accountMask: 'Sample · Bridge #4482••37',
-      brokerServer: 'TitanFX-Live03',
+      brokerServer: 'TestBridge-04',
       ledgerHash: 'sample-blueprint:asian-range-reversion',
       verifiedDealsCount: 208,
       trackingWindowDays: 84,
@@ -366,7 +366,7 @@ export const DESK_IDEAS_CATALOG: DeskIdeaItem[] = [
     verificationMethod: 'xlsx-sha256',
     verificationProof: {
       accountMask: 'Sample · MT5 #3198••62',
-      brokerServer: 'ICMarketsSC-Live09',
+      brokerServer: 'DemoBroker-Live01',
       ledgerHash: 'sample-blueprint:personal-compounder',
       verifiedDealsCount: 152,
       trackingWindowDays: 110,

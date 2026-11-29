@@ -185,8 +185,8 @@ export const TredynDeskPreview: React.FC<TredynDeskPreviewProps> = ({
               </div>
 
               <div className={`flex items-center justify-between text-[10px] font-mono pt-1.5 border-t ${hairline} ${mutedText}`}>
-                <span>{th ? 'ซิงก์: Offline PWA + Google Cloud Sync' : 'Offline PWA · Encrypted Cloud Backup'}</span>
-                <span>{th ? 'คำสั่งส่งออกเฉพาะ MT5 บนเครื่อง' : 'Sample View · Orders stay in MT5'}</span>
+                <span>{th ? 'Offline PWA · ซิงก์คลาวด์แบบเลือกเปิดเอง' : 'Offline PWA · Optional Cloud Sync'}</span>
+                <span>{th ? 'ตัวอย่าง (Sample) · คำสั่งส่งออกเฉพาะ MT5 บนเครื่อง' : 'Sample View · Orders stay in MT5'}</span>
               </div>
             </div>
           </>
@@ -273,9 +273,9 @@ export const TredynDeskPreview: React.FC<TredynDeskPreviewProps> = ({
               <div className={`flex items-center justify-between text-[10px] font-mono pt-1.5 border-t ${hairline}`}>
                 <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400">
                   <Clock className="w-3 h-3" />
-                  {th ? 'พักเทรดอัตโนมัติ 15 นาทีหลังชน SL: พร้อมเทรด' : '15-Min Anti-Tilt SL Cooldown: Standby'}
+                  {th ? 'ตัวนับเวลาพักเทรด 15 นาทีหลังชน SL: พร้อมใช้งาน' : '15-Min Anti-Tilt SL Cooldown Timer: Standby'}
                 </span>
-                <span className={mutedText}>User-Owned Boundaries</span>
+                <span className={mutedText}>{th ? 'ตัวอย่าง (Sample) · ผู้ใช้กำหนดกรอบเอง' : 'Sample View · User-Owned Boundaries'}</span>
               </div>
             </div>
           </>
@@ -288,11 +288,11 @@ export const TredynDeskPreview: React.FC<TredynDeskPreviewProps> = ({
               <div className="flex items-center gap-2 text-[11px] font-mono">
                 <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
                 <span className="font-semibold">
-                  {th ? 'บันทึก MT5 จริง + แฮช .xlsx' : 'Live Bridge (.ex5) · .xlsx SHA-256 Proof'}
+                  {th ? 'ตัวอย่าง (Sample) · บันทึก MT5 + แฮช .xlsx' : 'Sample View · Live Bridge (.ex5) & .xlsx SHA-256'}
                 </span>
               </div>
               <span className={`text-[10px] font-mono tabular-nums ${mutedText}`}>
-                sha256:9f41...c82b · 142 Deals Audited
+                sha256:9f41...c82b · 142 Sample Deals
               </span>
             </div>
 
@@ -341,8 +341,8 @@ export const TredynDeskPreview: React.FC<TredynDeskPreviewProps> = ({
               </table>
 
               <div className={`px-3 py-2 border-t text-[10px] font-mono flex items-center justify-between ${hairline} ${mutedText}`}>
-                <span>{th ? '7-Day & Monthly Calendar Synced' : '7-Day & Monthly P&L Calendar · Zero Signals Sold'}</span>
-                <span>100% Real Broker Data</span>
+                <span>{th ? 'ตัวอย่าง (Sample) · ปฏิทิน 7 วัน & รายเดือน' : '7-Day & Monthly P&L Calendar · Zero Signals Sold'}</span>
+                <span>{th ? 'ตัวอย่างสมุดบันทึก (ข้อมูลจำลอง)' : 'Illustrative Sample Statement View'}</span>
               </div>
             </div>
           </>

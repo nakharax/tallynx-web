@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Eye, Globe } from 'lucide-react';
+import { Eye, Globe, ShieldCheck } from 'lucide-react';
 import type { Language } from '../utils/i18n';
+import { useConsentPreferences } from '../utils/consentStorage';
 import {
   formatTrafficCount,
   getBangkokDayKey,
@@ -13,16 +14,26 @@ import {
 
 interface SiteTrafficStripProps {
   lang: Language;
+  onOpenConsentPreferences?: () => void;
 }
 
 const HEARTBEAT_MS = 90_000;
 
-export const SiteTrafficStrip: React.FC<SiteTrafficStripProps> = React.memo(({ lang }) => {
+export const SiteTrafficStrip: React.FC<SiteTrafficStripProps> = React.memo(({
+  lang,
+  onOpenConsentPreferences,
+}) => {
+  const { consent } = useConsentPreferences();
   const [snapshot, setSnapshot] = useState<SiteTrafficSnapshot | null>(null);
   const [scope, setScope] = useState<'web' | 'all'>('all');
   const isTh = lang === 'th';
 
   useEffect(() => {
+    if (!consent.analytics) {
+      setSnapshot(null);
+      return;
+    }
+
     let cancelled = false;
     const sessionId = getOrCreateTrafficSessionId();
 
@@ -55,7 +66,33 @@ export const SiteTrafficStrip: React.FC<SiteTrafficStripProps> = React.memo(({ l
       cancelled = true;
       window.clearInterval(timer);
     };
-  }, []);
+  }, [consent.analytics]);
+
+  if (!consent.analytics) {
+    return (
+      <div
+        data-testid="site-traffic-essential-mode"
+        className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-hairline px-4 pt-5 text-xs text-muted sm:px-6 lg:px-8"
+        aria-label={isTh ? 'สถานะข้อมูลสถิติเว็บไซต์' : 'Website telemetry status'}
+      >
+        <span className="inline-flex items-center gap-1.5 font-medium text-muted">
+          <ShieldCheck className="h-3.5 w-3.5 text-focus" aria-hidden="true" />
+          {isTh
+            ? 'โหมดเฉพาะที่จำเป็น · ปิดการส่งสถิติการเข้าชม'
+            : 'Essential Only · Anonymous traffic telemetry paused'}
+        </span>
+        {onOpenConsentPreferences && (
+          <button
+            type="button"
+            onClick={onOpenConsentPreferences}
+            className="text-xs font-semibold text-focus hover:underline cursor-pointer"
+          >
+            {isTh ? 'ปรับการตั้งค่าคุกกี้' : 'Manage preferences'}
+          </button>
+        )}
+      </div>
+    );
+  }
 
   const online = snapshot
     ? scope === 'all'

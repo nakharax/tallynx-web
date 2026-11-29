@@ -436,14 +436,25 @@ export const LandingOverview: React.FC<LandingOverviewProps> = React.memo(({
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 pb-6 border-b border-hairline">
             <div className="max-w-2xl">
-              <div className="text-xs font-semibold text-focus">
-                TallyNX Marketplace
+              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-focus">
+                <span>TallyNX Marketplace</span>
+                <span
+                  data-testid="spotlight-sample-badge"
+                  className="inline-flex items-center rounded border border-hairline bg-canvas px-2 py-0.5 font-mono text-[10px] font-semibold text-muted"
+                >
+                  {isTh ? 'ตัวอย่าง Blueprint จำลอง' : 'Illustrative Sample Blueprints'}
+                </span>
               </div>
               <h2 className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#141618] sm:text-3xl dark:text-[#F8F6F0] text-balance">
                 {isTh
                   ? 'ชุดตั้งค่าและเครื่องมือจากคอมมูนิตี้'
                   : 'Community setups and tools'}
               </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                {isTh
+                  ? 'การ์ดด้านล่างเป็นตัวอย่างโครงสร้าง Blueprint จำลองเพื่อสาธิตกติกาความเสี่ยง ไม่ใช่ผลกำไรจริงของเทรดเดอร์ และไม่รับประกันผลลัพธ์ในอนาคต'
+                  : 'Cards below are illustrative sample blueprints demonstrating risk-rule layouts — not live audited trader track records or future return guarantees.'}
+              </p>
             </div>
 
             <a

@@ -2,6 +2,7 @@
   "name": "tallynx-web",
   "private": true,
   "version": "5.2.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",

@@ -211,6 +211,14 @@ export const IllustrationGallery: React.FC<IllustrationGalleryProps> = ({
                       : 'Inspect open source (.mq5)'}
                   </a>
                 </div>
+                <p
+                  data-testid="ex5-download-disclaimer"
+                  className="rounded-lg border border-hairline bg-canvas px-2.5 py-2 text-[10px] leading-relaxed text-muted"
+                >
+                  {isTh
+                    ? 'ให้บริการตามสภาพ (AS-IS · อ่านอย่างเดียว) โปรดตรวจสอบกฎการใช้ EA และ WebRequest ของโบรเกอร์หรือ Prop Firm ก่อนใช้งาน ค่าแฮช SHA-256 ของไฟล์ตรวจสอบใน TallyNX Desk CI'
+                    : 'Provided AS-IS (read-only). Verify your broker or prop firm’s EA & WebRequest rules before use. Binary SHA-256 verification is audited in TallyNX Desk CI.'}
+                </p>
               </div>
             )}
 

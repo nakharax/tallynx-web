@@ -19,6 +19,7 @@ export interface AdvisorCopy {
   assistantLabel: string;
   suggestedTitle: string;
   inputPlaceholder: string;
+  privacyNotice: string;
   footerNote: string;
   resetAria: string;
   closeAria: string;
@@ -91,13 +92,15 @@ const ADVISOR_COPY: Record<Language, AdvisorCopy> = {
     assistantLabel: 'TallyNX Advisor',
     suggestedTitle: 'Quick questions',
     inputPlaceholder: 'Ask about TallyNX Desk v5.2, Sandbox, or Blueprints...',
-    footerNote: 'Read-only guidance · Orders stay in MT5',
+    privacyNotice:
+      'Prompts are processed via Google Gemini API. Do not paste real MT5 logins, broker passwords, API keys, or personal data (PII).',
+    footerNote: 'Educational risk analytics only · Not financial advice · Orders stay in MT5',
     resetAria: 'Reset conversation',
     closeAria: 'Close TallyNX Advisor',
     sendAria: 'Send message',
     thinkingText: 'Thinking...',
     greeting:
-      'Hi — ask me anything about **TallyNX Desk v5.2**, the **Live Sandbox**, **MT5 read-only sync**, or how **TallyNX Blueprints** enforce non-custodial risk rules.',
+      'Hi — ask me anything about **TallyNX Desk v5.2**, the **Live Sandbox**, **MT5 read-only sync**, or how **TallyNX Blueprints** model non-custodial risk rules.',
     suggestions: [
       'How can I rehearse a 15-minute cooldown?',
       'How do I safely connect MT5 to Desk?',
@@ -114,7 +117,9 @@ const ADVISOR_COPY: Record<Language, AdvisorCopy> = {
     assistantLabel: 'TallyNX Advisor',
     suggestedTitle: 'คำถามแนะนำ',
     inputPlaceholder: 'ถามเกี่ยวกับ TallyNX Desk v5.2, Sandbox หรือ Blueprints...',
-    footerNote: 'คำแนะนำเท่านั้น · คำสั่งเทรดอยู่ใน MT5',
+    privacyNotice:
+      'ข้อความจะถูกประมวลผลผ่าน Google Gemini API โปรดอย่าพิมพ์เลขบัญชีจริง รหัสผ่าน MT5, API Key หรือข้อมูลส่วนบุคคล (PII)',
+    footerNote: 'เพื่อการศึกษาและวิเคราะห์ความเสี่ยงเท่านั้น · ไม่ใช่คำแนะนำการลงทุน',
     resetAria: 'เริ่มบทสนทนาใหม่',
     closeAria: 'ปิดหน้าต่าง TallyNX Advisor',
     sendAria: 'ส่งข้อความ',

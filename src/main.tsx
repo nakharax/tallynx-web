@@ -2,13 +2,26 @@ import { createRoot } from 'react-dom/client';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/react';
 import App from './App.tsx';
+import { useConsentPreferences } from './utils/consentStorage';
 import './index.css';
+
+function ConsentGatedTelemetry() {
+  const { consent } = useConsentPreferences();
+  if (!consent.analytics) {
+    return null;
+  }
+  return (
+    <>
+      <Analytics />
+      <SpeedInsights />
+    </>
+  );
+}
 
 createRoot(document.getElementById('root')!).render(
   <>
     <App />
-    <Analytics />
-    <SpeedInsights />
+    <ConsentGatedTelemetry />
   </>
 );
 

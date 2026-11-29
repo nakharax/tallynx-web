@@ -1,5 +1,5 @@
 import { type Language, getDictionary } from './i18n.ts';
-import { type AppRoutePath, getNavCategories, type NavDropdownItem } from './navLogic.ts';
+import { type AppRoutePath, getLegalNavItems, getNavCategories, type NavDropdownItem } from './navLogic.ts';
 
 export type CommandActionId =
   | 'toggle-theme'
@@ -26,8 +26,9 @@ export function buildCommandPaletteItems(
 ): CommandPaletteItem[] {
   const isTh = lang === 'th';
   const categories = getNavCategories(lang);
+  const legalGroupLabel = isTh ? 'ศูนย์กฎหมายและความเป็นส่วนตัว' : 'Legal Center';
 
-  const routeItems = categories.flatMap(({ label, items }) =>
+  const coreRouteItems = categories.flatMap(({ label, items }) =>
     items.filter((item) => item.external !== true).map<CommandPaletteItem>((item) => ({
       id: `route-${item.id}`,
       kind: 'route',
@@ -40,6 +41,22 @@ export function buildCommandPaletteItems(
       keywords: item.href === '/' ? 'home landing index หน้าหลัก risk shield statement autopsy' : '',
     }))
   );
+
+  const legalRouteItems = getLegalNavItems(lang)
+    .filter((item) => item.external !== true)
+    .map<CommandPaletteItem>((item) => ({
+      id: `route-${item.id}`,
+      kind: 'route',
+      title: item.title,
+      description: item.description,
+      groupLabel: legalGroupLabel,
+      badge: item.href,
+      href: item.href,
+      iconKey: item.iconKey,
+      keywords: 'legal privacy pdpa gdpr ccpa terms license mit disclaimer risk trademark กฎหมาย ความเป็นส่วนตัว',
+    }));
+
+  const routeItems = [...coreRouteItems, ...legalRouteItems];
 
   const groupLabel = isTh ? 'คำสั่งด่วน' : 'Quick Actions';
   const quickActions: CommandPaletteItem[] = [

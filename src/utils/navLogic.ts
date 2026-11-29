@@ -1,6 +1,6 @@
-﻿import { getDictionary, type Language } from './i18n';
+import { getDictionary, type Language } from './i18n';
 
-export const VALID_APP_ROUTES = [
+export const CORE_APP_ROUTES = [
   '/',
   '/sandbox',
   '/workspace',
@@ -10,7 +10,19 @@ export const VALID_APP_ROUTES = [
   '/onboarding',
 ] as const;
 
+export const LEGAL_APP_ROUTES = [
+  '/privacy',
+  '/terms',
+  '/disclaimer',
+] as const;
+
+export const VALID_APP_ROUTES = [
+  ...CORE_APP_ROUTES,
+  ...LEGAL_APP_ROUTES,
+] as const;
+
 export type AppRoutePath = typeof VALID_APP_ROUTES[number];
+export type LegalRoutePath = typeof LEGAL_APP_ROUTES[number];
 export type NavCategoryId = 'tools' | 'platform';
 
 export type NavDropdownItem = {
@@ -27,6 +39,69 @@ export interface NavCategory {
   id: NavCategoryId;
   label: string;
   items: NavDropdownItem[];
+}
+
+export interface RouteNavigationCategory {
+  id: NavCategoryId | 'legal';
+  label: string;
+  items: NavDropdownItem[];
+}
+
+export function isLegalRoute(path: AppRoutePath): path is LegalRoutePath {
+  return (LEGAL_APP_ROUTES as readonly string[]).includes(path);
+}
+
+const LEGAL_ITEMS_BY_LANG: Record<Language, NavDropdownItem[]> = {
+  en: [
+    {
+      id: 'privacy',
+      title: 'Privacy Policy',
+      description: 'PDPA B.E. 2562, GDPR & CCPA data flows and cookie consent details',
+      href: '/privacy',
+      iconKey: 'shield',
+    },
+    {
+      id: 'terms',
+      title: 'Terms of Service',
+      description: 'Non-custodial software scope, MIT source license, and liability limits',
+      href: '/terms',
+      iconKey: 'shield',
+    },
+    {
+      id: 'disclaimer',
+      title: 'Risk & Trademarks',
+      description: 'Leveraged trading risk, hypothetical performance, and trademark non-affiliation',
+      href: '/disclaimer',
+      iconKey: 'shield',
+    },
+  ],
+  th: [
+    {
+      id: 'privacy',
+      title: 'นโยบายความเป็นส่วนตัว',
+      description: 'รายละเอียดการคุ้มครองข้อมูลตาม PDPA พ.ศ. 2562, GDPR และ CCPA',
+      href: '/privacy',
+      iconKey: 'shield',
+    },
+    {
+      id: 'terms',
+      title: 'ข้อกำหนดการใช้งาน',
+      description: 'ขอบเขตซอฟต์แวร์ไร้ตัวกลาง สัญญาอนุญาต MIT และข้อจำกัดความรับผิด',
+      href: '/terms',
+      iconKey: 'shield',
+    },
+    {
+      id: 'disclaimer',
+      title: 'ความเสี่ยงและเครื่องหมายการค้า',
+      description: 'คำเตือนความเสี่ยงการเทรด ผลจำลอง และประกาศเครื่องหมายการค้าบุคคลที่สาม',
+      href: '/disclaimer',
+      iconKey: 'shield',
+    },
+  ],
+};
+
+export function getLegalNavItems(lang: Language): NavDropdownItem[] {
+  return LEGAL_ITEMS_BY_LANG[lang] || LEGAL_ITEMS_BY_LANG.en;
 }
 
 export function toggleCategoryDropdown(
@@ -52,11 +127,28 @@ export function getRouteNavigationContext(
   currentPath: AppRoutePath,
   lang: Language
 ): {
-  category: NavCategory;
+  category: RouteNavigationCategory;
   currentItem: NavDropdownItem;
   prevItem: NavDropdownItem;
   nextItem: NavDropdownItem;
 } {
+  if (isLegalRoute(currentPath)) {
+    const legalItems = getLegalNavItems(lang);
+    const legalCategory: RouteNavigationCategory = {
+      id: 'legal',
+      label: lang === 'th' ? 'ศูนย์กฎหมายและความเป็นส่วนตัว' : 'Legal Center',
+      items: legalItems,
+    };
+    const index = Math.max(0, legalItems.findIndex((item) => item.href === currentPath));
+    const count = legalItems.length;
+    return {
+      category: legalCategory,
+      currentItem: legalItems[index],
+      prevItem: legalItems[(index - 1 + count) % count],
+      nextItem: legalItems[(index + 1) % count],
+    };
+  }
+
   const internalItems = getNavCategories(lang).flatMap((category) =>
     category.items.filter((item) => !item.external).map((item) => ({ category, item }))
   );
@@ -98,6 +190,9 @@ const SKELETON_VARIANT_BY_ROUTE = {
   '/infrastructure': 'comparison-split',
   '/marketplace': 'marketplace-grid',
   '/onboarding': 'onboarding-funnel',
+  '/privacy': 'legal-document',
+  '/terms': 'legal-document',
+  '/disclaimer': 'legal-document',
 } as const satisfies Record<AppRoutePath, string>;
 
 export function getRouteSkeletonConfig(routePath: AppRoutePath, lang: Language) {

@@ -504,6 +504,15 @@ export const PropAutopsyPreviewCard = React.memo(function PropAutopsyPreviewCard
               )}
             </div>
 
+            <p
+              data-testid="autopsy-hypothetical-notice"
+              className="rounded-lg border border-hairline bg-canvas px-3 py-2 text-[11px] leading-relaxed text-muted"
+            >
+              {lang === 'th'
+                ? 'หมายเหตุผลจำลอง: การคำนวณย้อนหลังและเส้นทาง Monte Carlo เป็นการจำลองเชิงสถิติจากข้อมูลตัวอย่างหรือประวัติเดิม ไม่รวมสลิปเพจ สเปรด หรือสภาพคล่องจริง และไม่รับประกันผลการเทรดหรือผลสอบกองทุนในอนาคต'
+                : 'Hypothetical & simulated replay notice: Counterfactual replays and Monte Carlo paths are statistical models from sample or historical inputs. They do not account for live slippage, variable spreads, or liquidity gaps and do not guarantee future trading or prop-evaluation outcomes.'}
+            </p>
+
             <details className="px-1 text-xs text-muted">
               <summary className="cursor-pointer py-1.5 font-semibold text-ink">{copy.method}</summary>
               <p className="mt-1 max-w-4xl leading-relaxed">{copy.methodDetails}</p>

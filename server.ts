@@ -132,7 +132,7 @@ Core architecture & product knowledge:
 2. Flagship TallyNX Desk Capabilities:
    - 3-TP & 4-TP Ladder Calculator (5-State Math) for exact entry sizing, SL risk, and multi-target splits.
    - 40% Consistency Rule Auditor & Prop / Personal Switcher with 7-day and monthly P&L calendars.
-   - 12-Gate Fail-Closed Discipline Protocol with an automatic 15-minute cooldown after Stop-Loss hits.
+   - 12-Gate Fail-Closed Discipline Protocol with a 15-minute discipline cooldown timer in Desk after Stop-Loss hits.
    - Safe Prop-Compliant Sync: Live Bridge (.ex5) from local/Private Dedicated IP, Official Cloud APIs (FundedNext MCP / Myfxbook / ProjectX), & instant .xlsx/.html statement importer (no shared-IP Investor Password VPS).
    - Real-Time Telegram Risk Bot (BYOK + 1-Click Pairing) & Browser Alerts on Free & Pro tiers: ASCII Risk Gauges, Unicode Sparklines, Morning Briefing, US Macro News Blackout Radar, and Safe Harbor Risk AI.
    - Offline-First PWA across TallyNX Web and TallyNX Desk with optional cloud sync and AI Risk Coach.
@@ -641,8 +641,8 @@ app.get('/sitemap.xml', (req, res) => {
       (route) => `  <url>
     <loc>${escapeXml(`${origin}${route}`)}</loc>
     <lastmod>${lastmod}</lastmod>
-    <changefreq>${route === '/' ? 'daily' : 'weekly'}</changefreq>
-    <priority>${route === '/' ? '1.0' : route === '/sandbox' || route === '/marketplace' ? '0.9' : '0.8'}</priority>
+    <changefreq>${route === '/' ? 'daily' : route === '/privacy' || route === '/terms' || route === '/disclaimer' ? 'monthly' : 'weekly'}</changefreq>
+    <priority>${route === '/' ? '1.0' : route === '/sandbox' || route === '/marketplace' ? '0.9' : route === '/privacy' || route === '/terms' || route === '/disclaimer' ? '0.5' : '0.8'}</priority>
   </url>`
     )
     .join('\n');

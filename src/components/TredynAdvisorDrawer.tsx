@@ -147,7 +147,7 @@ export const TredynAdvisorDrawer: React.FC<TredynAdvisorDrawerProps> = ({
       const replyMsg: ChatMessage = {
         id: `advisor-${Date.now()}`,
         role: 'assistant',
-        content: data.reply || 'TallyNX Advisor: Signal received.',
+        content: data.reply || 'TallyNX Advisor: Request received, please refine your question.',
       };
       setMessages((prev) => [...prev, replyMsg]);
     } catch (err: unknown) {
@@ -343,6 +343,12 @@ export const TredynAdvisorDrawer: React.FC<TredynAdvisorDrawerProps> = ({
 
             {/* Minimal Input Composer */}
             <div className="border-t border-neutral-200 px-5 py-3.5 bg-white dark:border-neutral-800 dark:bg-[#0b0d12]">
+              <p
+                data-testid="advisor-privacy-notice"
+                className="mb-2 rounded-lg border border-neutral-200/80 bg-neutral-50/80 px-2.5 py-1.5 text-[10px] leading-snug text-neutral-600 dark:border-neutral-800 dark:bg-neutral-900/70 dark:text-neutral-400"
+              >
+                {copy.privacyNotice}
+              </p>
               <form onSubmit={handleSubmit} className="flex items-center gap-2">
                 <input
                   ref={inputRef}

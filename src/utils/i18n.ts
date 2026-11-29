@@ -120,7 +120,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       visitLink: 'Launch TallyNX Desk',
       titleLine1: 'Track drawdown',
       titleAccent: 'and plan position size',
-      subtitle: 'Multi-TP Ladder Math, 40% Consistency Rule, AI Risk Coach Guardrails, and Read-Only MT5 Sync.',
+      subtitle: 'Multi-TP Ladder Math, 40% Consistency Rule, Telegram & Browser Risk Alerts, Safe Harbor Risk AI, and Read-Only MT5 Sync.',
       viewsLabel: 'WORKSPACE VIEWS',
       playPreview: 'Play preview',
       pausePreview: 'Pause preview',
@@ -147,11 +147,11 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
         },
         {
           code: '03. AI Guardrails',
-          title: 'Behavioral AI Coach Guardrail & Live Desk',
+          title: 'Safe Harbor Risk AI & 12-Gate Discipline Guardrail',
           metricBadge: '15m SL Cooldown',
           description:
-            'Mandatory 12-Gate pre-trade discipline checklist that fails closed on over-lot or tilt patterns, paired with an automatic 15-minute cooldown lock after any Stop-Loss hit.',
-          specFooter: '12 Pre-Trade Gates · 15-Min Anti-Tilt Lockout',
+            'Mandatory 12-Gate pre-trade checklist paired with Safe Harbor Risk AI, an automatic 15-minute cooldown lock after any Stop-Loss hit, and US Macro News Blackout Radar.',
+          specFooter: '12 Pre-Trade Gates · 15m Cooldown · Safe Harbor Risk AI',
         },
         {
           code: '04. Zero-Custody Sync',
@@ -162,12 +162,12 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
           specFooter: 'Live Bridge (.ex5) · Cloud API · .xlsx Parser',
         },
         {
-          code: '05. Cloud & SSO',
-          title: 'Installable PWA + Seamless Desk Handoff & AI Advisor',
-          metricBadge: 'tallynx.com → desk',
+          code: '05. Alerts & PWA',
+          title: 'Telegram Risk Bot, Browser Alerts & Offline-First PWA',
+          metricBadge: 'Free & Pro · Read-Only',
           description:
-            'Install TallyNX as a web app, carry your risk parameters straight into TallyNX Desk (desk.tallynx.com) where offline-first caching & cloud backup run, and consult TallyNX Advisor.',
-          specFooter: 'Installable PWA · Desk Handoff · TallyNX Advisor',
+            'Real-time Telegram Bot (BYOK + 1-Click Pairing) & Browser alerts on all tiers: ASCII Risk Gauges, Unicode Sparklines, Morning Briefing, and US Macro News Radar — plus an Offline-First PWA with Desk handoff.',
+          specFooter: 'Telegram Bot · ASCII Gauges & Sparklines · Offline PWA',
         },
       ],
     },
@@ -236,7 +236,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       visitLink: 'เปิดโต๊ะเทรด TallyNX Desk',
       titleLine1: 'ติดตาม Drawdown',
       titleAccent: 'และวางแผนขนาดสถานะ',
-      subtitle: 'คำนวณขนาดสถานะแบบ Multi-TP เช็กกฎ Consistency 40% ดูคำเตือนจากโค้ช AI และซิงก์ MT5 แบบอ่านอย่างเดียว',
+      subtitle: 'คำนวณขนาดสถานะแบบ Multi-TP เช็กกฎ Consistency 40% แจ้งเตือนผ่าน Telegram & Browser โค้ช Safe Harbor Risk AI และซิงก์ MT5 แบบอ่านอย่างเดียว',
       viewsLabel: 'มุมมองการใช้งาน',
       playPreview: 'เล่นอัตโนมัติ',
       pausePreview: 'หยุดชั่วคราว',
@@ -263,11 +263,11 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
         },
         {
           code: '03. AI Guardrails',
-          title: 'Behavioral AI Coach Guardrail & Live Desk',
+          title: 'Safe Harbor Risk AI และด่านวินัย 12-Gate Guardrail',
           metricBadge: 'Cooldown 15 นาที',
           description:
-            'ด่านตรวจวินัย 12 ข้อแบบ Fail-Closed พร้อมโค้ช AI ตรวจจับพฤติกรรมเสี่ยงและล็อกพักเทรด Cooldown 15 นาทีอัตโนมัติหลังชน SL',
-          specFooter: 'ด่านตรวจวินัย 12 ข้อ · ล็อกพักใจ 15 นาทีหลังชน SL',
+            'ด่านตรวจวินัย 12 ข้อแบบ Fail-Closed พร้อม Safe Harbor Risk AI ล็อกพักเทรด Cooldown 15 นาทีอัตโนมัติหลังชน SL และเรดาร์ข่าวใหญ่สหรัฐฯ (US Macro News Blackout Radar)',
+          specFooter: 'ด่านตรวจวินัย 12 ข้อ · Cooldown 15 นาที · Safe Harbor Risk AI',
         },
         {
           code: '04. Zero-Custody Sync',
@@ -278,12 +278,12 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
           specFooter: 'Live Bridge (.ex5) · Cloud API · ไฟล์ .xlsx',
         },
         {
-          code: '05. Cloud & SSO',
-          title: 'ติดตั้งเป็นเว็บแอป PWA + ส่งต่อค่าเข้า TallyNX Desk ทันที',
-          metricBadge: 'tallynx.com → desk',
+          code: '05. Alerts & PWA',
+          title: 'บอทแจ้งเตือน Telegram, Browser Alerts และ Offline-First PWA',
+          metricBadge: 'Free & Pro · อ่านอย่างเดียว',
           description:
-            'ติดตั้งหน้าเว็บเป็นแอปได้ ส่งต่อค่าความเสี่ยงเข้าสู่ TallyNX Desk (desk.tallynx.com) ซึ่งรองรับการทำงานแบบ Offline-First และสำรองข้อมูลคลาวด์ พร้อมผู้ช่วย TallyNX Advisor',
-          specFooter: 'Installable PWA · ส่งต่อเข้า Desk · TallyNX Advisor',
+            'แจ้งเตือนความเสี่ยงเรียลไทม์ผ่าน Telegram Bot (BYOK + จับคู่ในคลิกเดียว) และเบราว์เซอร์ทุกแพ็กเกจ พร้อมเกจ ASCII, กราฟ Unicode Sparklines, Morning Briefing, เรดาร์ข่าวสหรัฐฯ และ Offline-First PWA ส่งต่อเข้า Desk ทันที',
+          specFooter: 'Telegram Bot · เกจ ASCII & Sparklines · Offline PWA',
         },
       ],
     },

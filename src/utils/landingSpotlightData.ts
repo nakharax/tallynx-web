@@ -112,9 +112,9 @@ export const LANDING_MARKETPLACE_SPOTLIGHT: readonly LandingSpotlightIdea[] = [
     verificationMethod: 'ea-local-bridge',
     brokerServer: 'VantageRaw-Live07',
     summary:
-      'Coexists silently with automated MQL5 Expert Advisors via Live Bridge (.ex5). Tracks basket floating equity exposure across EURUSD, GBPUSD, and USDJPY locally.',
+      'Coexists silently with MQL5 Expert Advisors via Live Bridge (.ex5). Tracks local basket floating equity with US Macro News Blackout Radar and real-time Telegram & Browser alerts.',
     summaryTh:
-      'โต๊ะคุมความเสี่ยงสำหรับสายรัน EA หลายคู่เงินผ่าน Live Bridge (.ex5) วัดค่า Floating Basket Equity บนเครื่องพร้อมกติกาแจ้งเตือนก่อนข่าวแรง',
+      'โต๊ะคุมความเสี่ยงสำหรับสายรัน EA หลายคู่เงินผ่าน Live Bridge (.ex5) วัดค่า Floating Basket Equity บนเครื่องพร้อมเรดาร์ข่าวใหญ่สหรัฐฯ และแจ้งเตือนผ่าน Telegram & Browser เรียลไทม์',
     maxDrawdownPct: 1.85,
     profitFactor: 1.92,
     priceUsd: 89,

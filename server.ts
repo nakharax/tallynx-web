@@ -134,7 +134,8 @@ Core architecture & product knowledge:
    - 40% Consistency Rule Auditor & Prop / Personal Switcher with 7-day and monthly P&L calendars.
    - 12-Gate Fail-Closed Discipline Protocol with an automatic 15-minute cooldown after Stop-Loss hits.
    - Safe Prop-Compliant Sync: Live Bridge (.ex5) from local/Private Dedicated IP, Official Cloud APIs (FundedNext MCP / Myfxbook / ProjectX), & instant .xlsx/.html statement importer (no shared-IP Investor Password VPS).
-   - Offline-First PWA inside TallyNX Desk with optional cloud sync and AI Risk Coach.
+   - Real-Time Telegram Risk Bot (BYOK + 1-Click Pairing) & Browser Alerts on Free & Pro tiers: ASCII Risk Gauges, Unicode Sparklines, Morning Briefing, US Macro News Blackout Radar, and Safe Harbor Risk AI.
+   - Offline-First PWA across TallyNX Web and TallyNX Desk with optional cloud sync and AI Risk Coach.
 
 3. Multi-Engine Desks & Verified Blueprint Showcase (/marketplace):
    - Traders can explore, export, and publish Custom Session Desks, EA Coexistent Guards, and Macro 4-TP Playbooks in TallyNX Desk.
@@ -784,7 +785,7 @@ if (isProduction) {
         index: false,
         etag: true,
         setHeaders: (res, filePath) => {
-          if (filePath.endsWith('.html')) {
+          if (filePath.endsWith('.html') || filePath.endsWith(`${path.sep}sw.js`)) {
             res.setHeader('Cache-Control', 'no-cache');
           }
         },

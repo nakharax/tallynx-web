@@ -76,8 +76,8 @@ export const BRAND_COLOR_TOKENS: BrandColorToken[] = [
     name: 'Datum Rule Gray',
     hex: '#D6D1C7',
     rgb: '214, 209, 199',
-    roleEn: '1px structural grid rules, borders & quiet institutional hairlines',
-    roleTh: 'เส้นกรอบโครงสร้างและเส้นคั่นบางระดับสถาบัน',
+    roleEn: '1px structural grid rules, borders & quiet precision hairlines',
+    roleTh: 'เส้นกรอบโครงสร้างและเส้นคั่นบางแบบเรียบคม',
   },
 ];
 

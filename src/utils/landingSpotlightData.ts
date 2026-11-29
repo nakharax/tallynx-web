@@ -82,7 +82,7 @@ export const LANDING_MARKETPLACE_SPOTLIGHT: readonly LandingSpotlightIdea[] = [
     verificationMethod: 'cloud-api-sync',
     brokerServer: 'FundedNext-MCP-ReadOnly',
     summary:
-      'Complete 3-TP ladder rulebook calibrated for XAUUSD London open volatility. Enforces a 1.5% daily risk cap and automatic 15-minute cooldown after Stop-Loss.',
+      'Complete 3-TP ladder rulebook calibrated for XAUUSD London open volatility. Models a 1.5% daily risk cap and 15-minute discipline cooldown timer in Desk after Stop-Loss.',
     summaryTh:
       'ชุดตั้งค่าโต๊ะเทรด 3-TP สำหรับทองคำช่วงเปิดตลาดลอนดอน คุมความเสี่ยงรายวันไม่เกิน 1.5% และตรวจกฎ Consistency ไม่เกิน 40% (ตัวอย่างโครงสร้างโต๊ะเทรด)',
     maxDrawdownPct: 2.35,
@@ -95,7 +95,7 @@ export const LANDING_MARKETPLACE_SPOTLIGHT: readonly LandingSpotlightIdea[] = [
     creatorHandle: '@nina.flow',
     engineType: 'custom-desk',
     verificationMethod: 'xlsx-sha256',
-    brokerServer: 'PrimeECN-Real02',
+    brokerServer: 'SampleECN-Demo02',
     summary:
       'Custom session layout engineered for the first 90 minutes of New York equities open. Designed for SHA-256 hashed broker .xlsx statement audits.',
     summaryTh:
@@ -110,7 +110,7 @@ export const LANDING_MARKETPLACE_SPOTLIGHT: readonly LandingSpotlightIdea[] = [
     creatorHandle: '@tanakorn.sys',
     engineType: 'ea-guard',
     verificationMethod: 'ea-local-bridge',
-    brokerServer: 'VantageRaw-Live07',
+    brokerServer: 'SimFeed-Demo03',
     summary:
       'Coexists silently with MQL5 Expert Advisors via Live Bridge (.ex5). Tracks local basket floating equity with US Macro News Blackout Radar and real-time Telegram & Browser alerts.',
     summaryTh:

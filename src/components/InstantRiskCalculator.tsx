@@ -413,7 +413,7 @@ export const InstantRiskCalculator: React.FC<InstantRiskCalculatorProps> = React
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2 text-xs">
               <span className="font-semibold text-[#141618] dark:text-neutral-200">
                 {isTh
-                  ? 'แผนแบ่งปิดกำไรอัตโนมัติ 3 ระยะ (3-TP Ladder)'
+                  ? 'แผนจำลองแบ่งปิดกำไร 3 ระยะ (3-TP Ladder)'
                   : 'Deterministic 3-TP Profit Split'}
               </span>
               <span className="font-mono text-[11px] text-[#2B2D2F] dark:text-neutral-400 tabular-nums">
@@ -537,6 +537,15 @@ export const InstantRiskCalculator: React.FC<InstantRiskCalculatorProps> = React
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
+
+          <p
+            data-testid="calc-risk-disclaimer"
+            className="border-t border-hairline pt-3 text-[11px] leading-relaxed text-muted"
+          >
+            {isTh
+              ? 'แบบจำลองขนาดสถานะจากสมมติฐานมูลค่าสัญญาอ้างอิง ($10/pip สำหรับ XAUUSD และ EURUSD, $1/จุด สำหรับ NAS100) ค่าสัญญา สเปรด คอมมิชชัน และสลิปเพจจริงขึ้นอยู่กับโบรเกอร์ของคุณ ไม่ใช่คำแนะนำการลงทุน และการเทรดแบบใช้เลเวอเรจมีความเสี่ยงสูงที่จะสูญเสียเงินทุน'
+              : 'Illustrative sizing model using standard contract assumptions ($10/pip XAUUSD & EURUSD, $1/pt NAS100). Actual broker contract specs, spreads, commissions, and slippage vary. Not financial advice; leveraged trading involves a high risk of loss.'}
+          </p>
         </div>
       </div>
     </div>

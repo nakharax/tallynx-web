@@ -78,7 +78,7 @@ export const OnboardingFunnelSection: React.FC<OnboardingFunnelSectionProps> = (
   const [uploadFeedback, setUploadFeedback] = useState<StatementUploadFeedback>(null);
   const [cloudProvider, setCloudProvider] =
     useState<CloudProviderId>('fundednext_mcp');
-  const [cloudAccountId, setCloudAccountId] = useState<string>('FN-88492015');
+  const [cloudAccountId, setCloudAccountId] = useState<string>('DEMO-SAMPLE-001');
   const [isSyncingCloud, setIsSyncingCloud] = useState<boolean>(false);
 
   // Tier 3 (.ex5 Micro-UX) state
@@ -913,6 +913,14 @@ export const OnboardingFunnelSection: React.FC<OnboardingFunnelSectionProps> = (
                         </span>
                       </button>
                     </div>
+                    <p
+                      data-testid="cloud-demo-credentials-warning"
+                      className="rounded-lg border border-hairline bg-canvas px-3 py-2 text-[11px] leading-relaxed text-muted"
+                    >
+                      {isTh
+                        ? 'สำหรับทดลองตัวอย่างเท่านั้น — ห้ามกรอกเลขบัญชีจริง รหัสผ่านโบรเกอร์ หรือ API Key ในช่องนี้ การเชื่อมต่อแบบอ่านอย่างเดียวจริงดำเนินการภายใน TallyNX Desk'
+                        : 'Demo preview only — do not paste real broker logins, passwords, API keys, or sensitive account credentials here. Real read-only linking occurs inside TallyNX Desk.'}
+                    </p>
                   </div>
 
                   <div className="lg:col-span-5 space-y-2.5">
@@ -1203,6 +1211,14 @@ export const OnboardingFunnelSection: React.FC<OnboardingFunnelSectionProps> = (
                     </div>
                   ))}
                 </div>
+                <p
+                  data-testid="step5-hypothetical-notice"
+                  className="mt-3 rounded-lg border border-hairline bg-canvas px-3 py-2 text-[11px] leading-relaxed text-muted"
+                >
+                  {isTh
+                    ? 'หมายเหตุผลจำลอง: สรุป 7 วันและตัวชี้วัดตัวอย่างนี้เป็นข้อมูลเชิงสาธิต/ย้อนหลัง ไม่ใช่คำแนะนำการลงทุน และไม่รับประกันผลกำไรหรือผลสอบกองทุนในอนาคต'
+                    : 'Hypothetical & illustrative notice: Sample seven-day summaries and historical calculations are for educational review only, are not financial advice, and do not guarantee future trading or prop-evaluation performance.'}
+                </p>
               </div>
 
               {/* Primary CTA + 5s Looping 12-Gate Preview Strip */}

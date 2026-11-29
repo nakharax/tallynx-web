@@ -283,8 +283,8 @@ export function calculateThreeTpLadderPlan(
       closePct: 40,
       lots: tp1Lot,
       profitUsd: tp1Usd,
-      ruleNoteEn: 'Lock 40% gain · Move SL to Breakeven',
-      ruleNoteTh: 'เก็บกำไร 40% แรก · เลื่อน SL บังหน้าทุนทันที',
+      ruleNoteEn: 'Scale 40% target · Manual breakeven checklist rule',
+      ruleNoteTh: 'เก็บกำไร 40% แรก · เช็กลิสต์เลื่อน SL บังหน้าทุนด้วยตนเอง',
     },
     {
       id: 'TP2',

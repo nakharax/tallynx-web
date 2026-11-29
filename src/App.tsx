@@ -30,6 +30,7 @@ import {
 import { ExternalLink, ArrowUp, MessageSquare } from 'lucide-react';
 import type { CommandActionId } from './utils/commandPaletteLogic';
 import { OfflineIndicator } from './components/PWAInstallBanner';
+import { ConsentBanner } from './components/ConsentBanner';
 import { usePWAInstall } from './hooks/usePWAInstall';
 
 const RouteSkeletonScreen = lazy(() =>
@@ -84,6 +85,11 @@ const OnboardingFunnelSection = lazy(() =>
     default: m.OnboardingFunnelSection,
   }))
 );
+const LegalDocumentSection = lazy(() =>
+  import('./components/LegalDocumentSection').then((m) => ({
+    default: m.LegalDocumentSection,
+  }))
+);
 
 const PREFETCH_BY_ROUTE: Record<Exclude<AppRoutePath, '/'>, () => Promise<unknown>> = {
   '/infrastructure': () => import('./components/ColumnInfrastructure'),
@@ -92,6 +98,9 @@ const PREFETCH_BY_ROUTE: Record<Exclude<AppRoutePath, '/'>, () => Promise<unknow
   '/marketplace': () => import('./components/DeskMarketplaceSection'),
   '/analytics': () => import('./components/AnalyticsDashboardSection'),
   '/onboarding': () => import('./components/OnboardingFunnelSection'),
+  '/privacy': () => import('./components/LegalDocumentSection'),
+  '/terms': () => import('./components/LegalDocumentSection'),
+  '/disclaimer': () => import('./components/LegalDocumentSection'),
 };
 
 function prefetchRouteChunk(path: AppRoutePath) {
@@ -155,6 +164,7 @@ export default function App() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [advisorMounted, setAdvisorMounted] = useState(false);
   const [advisorOpen, setAdvisorOpen] = useState(false);
+  const [consentPreferencesOpen, setConsentPreferencesOpen] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const pwaInstall = usePWAInstall();
   const [hasTransferredParams, setHasTransferredParams] = useState<boolean>(() => {
@@ -434,6 +444,10 @@ export default function App() {
     setAdvisorOpen(true);
   }, []);
 
+  const handleOpenConsentPreferences = useCallback(() => {
+    setConsentPreferencesOpen(true);
+  }, []);
+
   const renderRouteContent = () => {
     if (isRouteLoading) {
       return <RouteSkeletonScreen routePath={currentPath} lang={lang} />;
@@ -475,6 +489,17 @@ export default function App() {
             initialStep={hasTransferredParams ? 3 : 1}
             hasTransferredParams={hasTransferredParams}
             onChangeState={setTransferState}
+          />
+        );
+      case '/privacy':
+      case '/terms':
+      case '/disclaimer':
+        return (
+          <LegalDocumentSection
+            docType={currentPath}
+            lang={lang}
+            onNavigate={handleNavigate}
+            onOpenConsentPreferences={handleOpenConsentPreferences}
           />
         );
       case '/':
@@ -537,7 +562,7 @@ export default function App() {
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
             <div className="space-y-4">
               <TredynLogo variant="lockup" size="md" subtitle="TECHNOLOGIES" data-testid="footer-logo" />
-              <p className="text-xs">{t.footer.rights}</p>
+              <p className="text-xs leading-relaxed">{t.footer.rights}</p>
             </div>
 
             {footerCategories.map(({ id, label, items }) => (
@@ -583,7 +608,49 @@ export default function App() {
               <p className="mt-4 text-xs leading-relaxed">{t.footer.legalText}</p>
             </section>
           </div>
-          <SiteTrafficStrip lang={lang} />
+
+          <nav
+            aria-label={lang === 'th' ? 'ลิงก์กฎหมายและความเป็นส่วนตัว' : 'Legal and privacy links'}
+            className="mx-auto mt-8 flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 border-t border-hairline px-4 pt-5 text-xs sm:px-6 lg:px-8"
+          >
+            {[
+              { href: '/terms', label: lang === 'th' ? 'ข้อกำหนดการใช้งาน' : 'Terms of Service', testId: 'footer-link-terms' },
+              { href: '/privacy', label: lang === 'th' ? 'นโยบายความเป็นส่วนตัว' : 'Privacy Policy', testId: 'footer-link-privacy' },
+              { href: '/disclaimer', label: lang === 'th' ? 'ความเสี่ยงและเครื่องหมายการค้า' : 'Risk & Trademarks', testId: 'footer-link-disclaimer' },
+            ].map((item, idx) => (
+              <React.Fragment key={item.href}>
+                {idx > 0 && <span aria-hidden="true" className="text-muted/60">·</span>}
+                <a
+                  href={item.href}
+                  data-testid={item.testId}
+                  onMouseEnter={() => prefetchRouteChunk(item.href as AppRoutePath)}
+                  onFocus={() => prefetchRouteChunk(item.href as AppRoutePath)}
+                  onClick={(event) => {
+                    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                    event.preventDefault();
+                    handleNavigate(item.href);
+                  }}
+                  className="font-medium text-muted hover:text-focus transition-colors"
+                >
+                  {item.label}
+                </a>
+              </React.Fragment>
+            ))}
+            <span aria-hidden="true" className="text-muted/60">·</span>
+            <button
+              type="button"
+              data-testid="footer-cookie-preferences-btn"
+              onClick={handleOpenConsentPreferences}
+              className="font-medium text-muted hover:text-focus transition-colors cursor-pointer"
+            >
+              {lang === 'th' ? 'ตั้งค่าคุกกี้และสถิติ' : 'Cookie Preferences'}
+            </button>
+          </nav>
+
+          <SiteTrafficStrip
+            lang={lang}
+            onOpenConsentPreferences={handleOpenConsentPreferences}
+          />
         </footer>
 
         <div className="desk-utilities">
@@ -629,6 +696,13 @@ export default function App() {
         )}
 
         <OfflineIndicator lang={lang} />
+
+        <ConsentBanner
+          lang={lang}
+          forceOpen={consentPreferencesOpen}
+          onClose={() => setConsentPreferencesOpen(false)}
+          onNavigate={handleNavigate}
+        />
 
         {commandPaletteMounted && (
           <Suspense fallback={null}>

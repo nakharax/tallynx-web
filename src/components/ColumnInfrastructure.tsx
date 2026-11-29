@@ -153,7 +153,7 @@ export const ColumnInfrastructure: React.FC<ColumnInfrastructureProps> = ({ lang
                     {isTh ? '03. เทอร์มินัล MT5 บนเครื่องคุณ' : '03. Local MT5 Native Server'}
                   </span>
                   <span className="text-[#00c07a] text-right">
-                    {isTh ? 'IP เครื่องคุณ 100%' : '100% Native IP'}
+                    {isTh ? 'IP อุปกรณ์ของคุณ / Private VPS' : 'Native Device / Private VPS IP'}
                   </span>
                 </li>
               </ol>

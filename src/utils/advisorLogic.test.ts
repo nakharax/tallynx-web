@@ -37,6 +37,9 @@ test('getAdvisorCopy provides clean localized EN/TH content with zero legacy bra
   assert.equal(en.suggestions.length, 3);
   assert.equal(th.suggestions.length, 3);
   assert.notEqual(en.greeting, th.greeting);
+  assert.ok(en.privacyNotice.includes('Google Gemini API'));
+  assert.ok(th.privacyNotice.includes('Google Gemini API'));
+  assert.equal(th.footerNote, 'เพื่อการศึกษาและวิเคราะห์ความเสี่ยงเท่านั้น · ไม่ใช่คำแนะนำการลงทุน');
 
   const combined = JSON.stringify({ en, th }).toLowerCase();
   assert.equal(combined.includes('hermes'), false);

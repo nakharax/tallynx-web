@@ -1,6 +1,8 @@
-﻿import test from 'node:test';
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CORE_APP_ROUTES,
+  LEGAL_APP_ROUTES,
   VALID_APP_ROUTES,
   TALLYNX_DESK_APP_URL,
   TREDYN_DESK_URL,
@@ -17,19 +19,23 @@ import {
 } from './navLogic';
 import { getDictionary } from './i18n';
 
-const expectedRoutes = [
+const expectedCoreRoutes = [
   '/', '/sandbox', '/workspace', '/analytics', '/infrastructure', '/marketplace', '/onboarding',
 ];
+const expectedLegalRoutes = ['/privacy', '/terms', '/disclaimer'];
+const expectedAllRoutes = [...expectedCoreRoutes, ...expectedLegalRoutes];
 
-test('two localized navigation categories cover exactly the seven core routes', () => {
-  assert.deepEqual(VALID_APP_ROUTES, expectedRoutes);
+test('two localized navigation categories cover the seven core routes and VALID_APP_ROUTES includes legal center', () => {
+  assert.deepEqual(CORE_APP_ROUTES, expectedCoreRoutes);
+  assert.deepEqual(LEGAL_APP_ROUTES, expectedLegalRoutes);
+  assert.deepEqual(VALID_APP_ROUTES, expectedAllRoutes);
   for (const lang of ['en', 'th'] as const) {
     const categories = getNavCategories(lang);
     assert.deepEqual(categories.map(({ id }) => id), ['tools', 'platform']);
 
     const [tools, platform] = categories;
-    assert.deepEqual(tools.items.map(({ href }) => href), expectedRoutes.slice(0, 4));
-    assert.deepEqual(platform.items.filter((item) => !item.external).map(({ href }) => href), expectedRoutes.slice(4));
+    assert.deepEqual(tools.items.map(({ href }) => href), expectedCoreRoutes.slice(0, 4));
+    assert.deepEqual(platform.items.filter((item) => !item.external).map(({ href }) => href), expectedCoreRoutes.slice(4));
     const external = categories.flatMap(({ items }) => items).filter((item) => item.external);
     assert.equal(external.length, 1);
     assert.equal(external[0].title, getDictionary(lang).nav.openDesk);
@@ -58,7 +64,7 @@ test('existing Mall links retain their destinations', () => {
   assert.equal(TREDYN_MALL_CHAT_URL, 'https://mall.tallynx.com/?page=mall');
 });
 
-test('route normalization keeps core paths and sends retired or unknown paths to the overview', () => {
+test('route normalization keeps core and legal paths and sends retired or unknown paths to the overview', () => {
   for (const route of VALID_APP_ROUTES) {
     assert.equal(normalizeRoutePath(route), route);
     assert.equal(normalizeRoutePath(`${route}//`), route);
@@ -71,23 +77,32 @@ test('route normalization keeps core paths and sends retired or unknown paths to
   }
 });
 
-test('route context has one active category and wraps between internal links in either language', () => {
+test('route context resolves active category and wraps cleanly within core and legal groups', () => {
   for (const lang of ['en', 'th'] as const) {
-    VALID_APP_ROUTES.forEach((route, index) => {
+    CORE_APP_ROUTES.forEach((route, index) => {
       const context = getRouteNavigationContext(route, lang);
       const activeCategories = getNavCategories(lang).filter((category) => isCategoryActive(category, route));
       assert.deepEqual(activeCategories, [context.category]);
       assert.equal(context.currentItem.href, route);
-      assert.equal(context.prevItem.href, VALID_APP_ROUTES.at(index - 1));
-      assert.equal(context.nextItem.href, VALID_APP_ROUTES[(index + 1) % VALID_APP_ROUTES.length]);
+      assert.equal(context.prevItem.href, CORE_APP_ROUTES.at(index - 1));
+      assert.equal(context.nextItem.href, CORE_APP_ROUTES[(index + 1) % CORE_APP_ROUTES.length]);
+    });
+
+    LEGAL_APP_ROUTES.forEach((route, index) => {
+      const context = getRouteNavigationContext(route, lang);
+      assert.equal(context.category.id, 'legal');
+      assert.equal(context.currentItem.href, route);
+      assert.equal(context.prevItem.href, LEGAL_APP_ROUTES.at(index - 1));
+      assert.equal(context.nextItem.href, LEGAL_APP_ROUTES[(index + 1) % LEGAL_APP_ROUTES.length]);
     });
   }
 });
 
-test('the seven loading layouts use the current route title and status in both languages', () => {
+test('all route loading layouts use the current route title and status in both languages', () => {
   const variants = [
     'hero-split', 'live-sandbox', 'workspace-showcase', 'analytics-dashboard',
     'comparison-split', 'marketplace-grid', 'onboarding-funnel',
+    'legal-document', 'legal-document', 'legal-document',
   ];
   VALID_APP_ROUTES.forEach((route, index) => {
     const en = getRouteSkeletonConfig(route, 'en');

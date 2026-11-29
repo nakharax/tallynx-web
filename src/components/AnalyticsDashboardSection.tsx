@@ -499,8 +499,8 @@ export const AnalyticsDashboardSection: React.FC<
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
                   {lang === 'th'
-                    ? 'แหล่งข้อมูล: MT5 Local History Read-Only'
-                    : 'Source: Local MT5 Read-Only Deal History'}
+                    ? 'แหล่งข้อมูล: MT5 Local History Read-Only (ข้อมูลจำลอง)'
+                    : 'Source: Local MT5 Read-Only Deal History (Sample)'}
                 </span>
                 <button
                   type="button"

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   getSeoMetadataForRoute,
   buildMarketplaceStructuredData,
+  buildOrganizationStructuredData,
   buildWebApplicationStructuredData,
   buildStructuredDataForRoute,
   buildBreadcrumbStructuredData,
@@ -73,17 +74,33 @@ test('buildMarketplaceStructuredData creates valid Schema.org CollectionPage + S
   assert.equal(JSON.stringify(schema).includes('InStock'), false);
 });
 
-test('marketplace uses the listing schema and every other core route describes the web app', () => {
+test('marketplace uses the listing schema and every other route describes the web app plus Organization contactPoint', () => {
   for (const route of VALID_APP_ROUTES) {
     const schema = buildStructuredDataForRoute(route, 'https://tallynx.example');
     assert.equal(schema['@type'], route === '/marketplace' ? 'CollectionPage' : 'WebApplication');
   }
 
-  const webApp = buildWebApplicationStructuredData('https://tallynx.example');
+  const webApp = buildWebApplicationStructuredData('https://tallynx.example') as {
+    '@context': string;
+    applicationCategory: string;
+    featureList: string[];
+    inLanguage: string[];
+    offers: { description: string };
+  };
   assert.equal(webApp['@context'], 'https://schema.org');
   assert.equal(webApp.applicationCategory, 'FinanceApplication');
-  assert.ok(Array.isArray(webApp.featureList) && webApp.featureList.length >= 4);
+  assert.ok(Array.isArray(webApp.featureList) && webApp.featureList.includes('Community Blueprint Showcase'));
+  assert.equal(webApp.featureList.includes('Verified Desk-Idea Marketplace'), false);
+  assert.ok(webApp.offers.description.includes('Free web portal'));
   assert.deepEqual(webApp.inLanguage, ['en', 'th']);
+
+  const org = buildOrganizationStructuredData('https://tallynx.example') as {
+    '@type': string;
+    contactPoint: Array<{ email: string }>;
+  };
+  assert.equal(org['@type'], 'Organization');
+  assert.ok(org.contactPoint.some((c) => c.email === 'legal@tallynx.com'));
+  assert.ok(org.contactPoint.some((c) => c.email === 'privacy@tallynx.com'));
 });
 
 const origin = 'https://tallynx.example';
@@ -153,6 +170,7 @@ test('SSR uses the canonical, language alternate, and raster og-share.jpg URL fo
     assert.ok(html.includes('property="og:image:type" content="image/jpeg"'));
     assert.ok(html.includes('<script id="tallynx-structured-data"'));
     assert.ok(html.includes('<script id="tallynx-breadcrumb-data"'));
+    assert.ok(html.includes('<script id="tallynx-organization-data"'));
     assert.ok(!html.includes('profile:username'));
   }
 });

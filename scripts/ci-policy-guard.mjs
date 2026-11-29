@@ -21,6 +21,11 @@ const FORBIDDEN_CLAIMS = [
   { name: 'ไร้ความเสี่ยง', re: /ไร้ความเสี่ยง/i },
   { name: 'ไม่มีวันขาดทุน', re: /ไม่มีวันขาดทุน/i },
   { name: 'รวยแน่นอน', re: /รวยแน่นอน/i },
+  { name: '100% Real Broker Data', re: /100%\s*Real\s+Broker\s+Data/i },
+  { name: 'ระดับสถาบัน', re: /ระดับสถาบัน/i },
+  { name: 'SLA budget', re: /\bSLA\s+budget\b/i },
+  { name: 'ปิดกำไรอัตโนมัติ', re: /ปิดกำไรอัตโนมัติ/i },
+  { name: 'คำแนะนำเท่านั้น', re: /คำแนะนำเท่านั้น/i },
 ];
 
 const LEGACY_BRAND_PATTERNS = [

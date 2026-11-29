@@ -1,6 +1,7 @@
 import type { Language } from './i18n';
 import {
   type AppRoutePath,
+  getLegalNavItems,
   getNavCategories,
   getRouteNavigationContext,
   normalizeRoutePath,
@@ -221,6 +222,48 @@ const ROUTE_SEO_REGISTRY: Record<AppRoutePath, StaticRouteCopy> = {
       keywords: ['วิเคราะห์พอร์ต MT5', 'สถิติรายเซสชัน', 'TallyNX Analytics'],
     },
   },
+  '/privacy': {
+    en: {
+      title: 'TallyNX | Privacy Policy (PDPA, GDPR & CCPA)',
+      description:
+        'Review how TallyNX handles local browser storage, opt-in analytics, Upstash traffic TTLs, IP rate limiting, and Google Gemini AI Advisor prompts.',
+      keywords: ['TallyNX Privacy Policy', 'Thailand PDPA', 'GDPR', 'CCPA', 'Cookie Consent'],
+    },
+    th: {
+      title: 'TallyNX | นโยบายความเป็นส่วนตัว (PDPA, GDPR และ CCPA)',
+      description:
+        'รายละเอียดการคุ้มครองข้อมูลส่วนบุคคลของ TallyNX การตั้งค่าคุกกี้สถิติแบบขอความยินยอม อายุข้อมูล Upstash Redis และการใช้ Google Gemini AI Advisor',
+      keywords: ['นโยบายความเป็นส่วนตัว TallyNX', 'PDPA พ.ศ. 2562', 'คุ้มครองข้อมูลส่วนบุคคล'],
+    },
+  },
+  '/terms': {
+    en: {
+      title: 'TallyNX | Terms of Service & MIT Source License',
+      description:
+        'Terms governing TallyNX non-custodial analytical tools, acceptable use, MIT source license vs. trademarks, AS-IS warranty, and Thailand governing law.',
+      keywords: ['TallyNX Terms of Service', 'MIT License', 'Non-Custodial Software Terms'],
+    },
+    th: {
+      title: 'TallyNX | ข้อกำหนดการใช้งานและสัญญาอนุญาต MIT',
+      description:
+        'ข้อกำหนดการใช้งานซอฟต์แวร์วิเคราะห์ความเสี่ยงแบบไร้ตัวกลางของ TallyNX ขอบเขตสัญญาอนุญาต MIT ข้อจำกัดความรับผิด และกฎหมายไทยที่ใช้บังคับ',
+      keywords: ['ข้อกำหนดการใช้งาน TallyNX', 'สัญญาอนุญาต MIT', 'ซอฟต์แวร์ไร้ตัวกลาง'],
+    },
+  },
+  '/disclaimer': {
+    en: {
+      title: 'TallyNX | Risk, Hypothetical Results & Trademarks',
+      description:
+        'Leveraged FX/CFD risk warning, CFTC Rule 4.41 & Thailand SEC hypothetical performance disclosure, non-advisory scope, and third-party trademark notice.',
+      keywords: ['TallyNX Risk Disclosure', 'CFTC Rule 4.41', 'Hypothetical Performance', 'Trademark Non-Affiliation'],
+    },
+    th: {
+      title: 'TallyNX | คำเตือนความเสี่ยง ผลจำลอง และเครื่องหมายการค้า',
+      description:
+        'คำเตือนความเสี่ยงการเทรด FX/CFD แบบใช้เลเวอเรจ ข้อจำกัดของผลจำลองตามแนวทาง CFTC Rule 4.41 และ ก.ล.ต. รวมถึงประกาศเครื่องหมายการค้าบุคคลที่สาม',
+      keywords: ['คำเตือนความเสี่ยง TallyNX', 'ผลจำลองการเทรด', 'ประกาศเครื่องหมายการค้า'],
+    },
+  },
 };
 
 export function getSeoMetadataForRoute(
@@ -386,13 +429,50 @@ export function buildWebApplicationStructuredData(
       'Drawdown and Cooldown Sandbox',
       'MT5 Setup Walkthrough',
       '12-Gate Discipline Checklist',
-      'Verified Desk-Idea Marketplace',
+      'Community Blueprint Showcase',
     ],
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
+      description: 'Free web portal; optional Desk tiers disclosed in app',
     },
+  };
+}
+
+/**
+ * Builds Schema.org Organization JSON-LD with canonical TallyNX legal, privacy, and support contacts.
+ */
+export function buildOrganizationStructuredData(
+  origin?: string
+): Record<string, unknown> {
+  const safeOrigin = normalizeOrigin(origin);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'TallyNX',
+    url: safeOrigin,
+    logo: `${safeOrigin}/pwa-192x192.png`,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'legal',
+        email: 'legal@tallynx.com',
+        availableLanguage: ['English', 'Thai'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'privacy',
+        email: 'privacy@tallynx.com',
+        availableLanguage: ['English', 'Thai'],
+      },
+      {
+        '@type': 'ContactPoint',
+        contactType: 'customer support',
+        email: 'support@tallynx.com',
+        availableLanguage: ['English', 'Thai'],
+      },
+    ],
   };
 }
 
@@ -426,9 +506,11 @@ export function renderSsrSeoHeadTags(
   const meta = getSeoMetadataForRoute(path, lang, origin, options);
   const primarySchema = buildStructuredDataForRoute(meta.routePath, origin);
   const breadcrumbSchema = buildBreadcrumbStructuredData(meta.routePath, lang, origin);
+  const organizationSchema = buildOrganizationStructuredData(origin);
 
   const primaryJsonLd = JSON.stringify(primarySchema).replace(/</g, '\\u003c');
   const breadcrumbJsonLd = JSON.stringify(breadcrumbSchema).replace(/</g, '\\u003c');
+  const organizationJsonLd = JSON.stringify(organizationSchema).replace(/</g, '\\u003c');
 
   const lines = [
     `<title>${escapeHtmlAttr(meta.title)}</title>`,
@@ -459,6 +541,7 @@ export function renderSsrSeoHeadTags(
     `<meta name="twitter:image" content="${escapeHtmlAttr(meta.twitterImage)}" />`,
     `<script id="tallynx-structured-data" type="application/ld+json">${primaryJsonLd}</script>`,
     `<script id="tallynx-breadcrumb-data" type="application/ld+json">${breadcrumbJsonLd}</script>`,
+    `<script id="tallynx-organization-data" type="application/ld+json">${organizationJsonLd}</script>`,
   ];
 
   return lines.join('\n    ');
@@ -471,9 +554,13 @@ export function renderSsrNoscriptNavigation(
 ): string {
   const safeOrigin = normalizeOrigin(origin);
   const meta = getSeoMetadataForRoute(path, lang, safeOrigin);
-  const routeLinks = getNavCategories(lang)
-    .flatMap(({ items }) => items)
-    .filter((item) => !item.external)
+  const allInternalItems = [
+    ...getNavCategories(lang)
+      .flatMap(({ items }) => items)
+      .filter((item) => !item.external),
+    ...getLegalNavItems(lang).filter((item) => !item.external),
+  ];
+  const routeLinks = allInternalItems
     .map((item) => `<li><a href="${escapeHtmlAttr(`${safeOrigin}${item.href}?lang=${lang}`)}">${escapeHtmlAttr(item.title)}</a></li>`)
     .join('');
   const navLabel = lang === 'th' ? 'เมนูหลัก' : 'Primary navigation';
@@ -575,8 +662,10 @@ export function syncDocumentSeo(
 
   const primarySchema = buildStructuredDataForRoute(meta.routePath, origin, marketplaceItems);
   const breadcrumbSchema = buildBreadcrumbStructuredData(meta.routePath, lang, origin);
+  const organizationSchema = buildOrganizationStructuredData(origin);
   upsertJsonLdScript('tallynx-structured-data', primarySchema);
   upsertJsonLdScript('tallynx-breadcrumb-data', breadcrumbSchema);
+  upsertJsonLdScript('tallynx-organization-data', organizationSchema);
 
   return meta;
 }

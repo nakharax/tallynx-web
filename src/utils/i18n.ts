@@ -150,7 +150,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
           title: 'Safe Harbor Risk AI & 12-Gate Discipline Guardrail',
           metricBadge: '15m SL Cooldown',
           description:
-            'Mandatory 12-Gate pre-trade checklist paired with Safe Harbor Risk AI, an automatic 15-minute cooldown lock after any Stop-Loss hit, and US Macro News Blackout Radar.',
+            'Mandatory 12-Gate pre-trade checklist paired with Safe Harbor Risk AI, a 15-minute discipline cooldown timer in Desk after any Stop-Loss hit, and US Macro News Blackout Radar.',
           specFooter: '12 Pre-Trade Gates · 15m Cooldown · Safe Harbor Risk AI',
         },
         {
@@ -177,10 +177,11 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       sandboxCta: 'Try Live Sandbox',
     },
     footer: {
-      rights: '© 2026 TALLYNX TECHNOLOGIES. All rights reserved.',
+      rights:
+        '© 2026 TallyNX · Source licensed under MIT · Third-party trademarks belong to their respective owners.',
       legalTitle: 'Legal Safe Harbor',
       legalText:
-        'TallyNX provides read-only risk analysis and tools for reviewing trade setups. It does not operate as a broker or proprietary trading firm, hold funds, provide investment advice or signals, or copy trades. Orders execute in your local MT5 terminal.',
+        'TallyNX provides non-custodial, read-only risk analysis and trade-review software. It is not a broker, prop firm, or financial advisor, never holds funds, and never issues signals or executes/copies trades — orders stay strictly in your local MT5 terminal. Trading leveraged FX/CFDs involves a high risk of loss; sample blueprints and simulated results are hypothetical and do not guarantee future performance. MetaTrader 5 (MT5), FTMO, FundedNext, The5%ers, Myfxbook, ProjectX, TradingView, Telegram, Google, and Excel are trademarks of their respective owners; TallyNX is independent and unaffiliated.',
     },
   },
   th: {
@@ -266,7 +267,7 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
           title: 'Safe Harbor Risk AI และด่านวินัย 12-Gate Guardrail',
           metricBadge: 'Cooldown 15 นาที',
           description:
-            'ด่านตรวจวินัย 12 ข้อแบบ Fail-Closed พร้อม Safe Harbor Risk AI ล็อกพักเทรด Cooldown 15 นาทีอัตโนมัติหลังชน SL และเรดาร์ข่าวใหญ่สหรัฐฯ (US Macro News Blackout Radar)',
+            'ด่านตรวจวินัย 12 ข้อแบบ Fail-Closed พร้อม Safe Harbor Risk AI ตัวนับเวลาพักเทรด Cooldown 15 นาทีใน Desk หลังชน SL และเรดาร์ข่าวใหญ่สหรัฐฯ (US Macro News Blackout Radar)',
           specFooter: 'ด่านตรวจวินัย 12 ข้อ · Cooldown 15 นาที · Safe Harbor Risk AI',
         },
         {
@@ -293,10 +294,11 @@ export const DICTIONARIES: Record<Language, TranslationDictionary> = {
       sandboxCta: 'ทดลอง Live Sandbox',
     },
     footer: {
-      rights: '© 2026 TALLYNX TECHNOLOGIES สงวนลิขสิทธิ์',
+      rights:
+        '© 2026 TallyNX · ซอร์สโค้ดภายใต้สัญญาอนุญาต MIT · เครื่องหมายการค้าบุคคลที่สามเป็นกรรมสิทธิ์ของเจ้าของแต่ละราย',
       legalTitle: 'ข้อกำหนดและขอบเขตการใช้งาน',
       legalText:
-        'TallyNX เป็นซอฟต์แวร์วิเคราะห์ความเสี่ยงแบบอ่านอย่างเดียวและช่วยทบทวนแผนเทรด ไม่ใช่นายหน้าหรือบริษัทเทรดกองทุน ไม่ถือเงิน ไม่ให้คำแนะนำการลงทุนหรือสัญญาณเทรด และไม่คัดลอกออเดอร์ คำสั่งซื้อขายดำเนินการใน MT5 บนเครื่องของคุณ',
+        'TallyNX เป็นซอฟต์แวร์วิเคราะห์ความเสี่ยงแบบอ่านอย่างเดียวและไร้ตัวกลาง ไม่ใช่โบรเกอร์ บริษัทกองทุน หรือที่ปรึกษาการลงทุน ไม่ถือครองเงิน ไม่ให้สัญญาณซื้อขาย และไม่คัดลอกออเดอร์ คำสั่งซื้อขายทั้งหมดดำเนินการใน MT5 บนเครื่องของคุณเท่านั้น การเทรด FX/CFD แบบใช้เลเวอเรจมีความเสี่ยงสูงที่จะสูญเสียเงินทุน ตัวอย่าง Blueprint และผลจำลองเป็นเพียงข้อมูลเชิงสมมติฐานและไม่รับประกันผลลัพธ์ในอนาคต เครื่องหมายการค้า MetaTrader 5 (MT5), FTMO, FundedNext, The5%ers, Myfxbook, ProjectX, TradingView, Telegram, Google และ Excel เป็นกรรมสิทธิ์ของเจ้าของแต่ละราย โดย TallyNX เป็นผู้พัฒนาอิสระและไม่มีส่วนเกี่ยวข้องเป็นพันธมิตร',
     },
   },
 };

@@ -17,10 +17,12 @@ test('DESK_IDEAS_CATALOG spans multiple engines with non-custodial channel metad
   assert.ok(engines.has('ea-guard'));
   assert.ok(engines.has('macro-playbook'));
 
+  const forbiddenBrokerServers = ['ICMarketsSC-Live09', 'VantageRaw-Live07', 'TitanFX-Live03', 'PrimeECN-Real02'];
   for (const item of DESK_IDEAS_CATALOG) {
     assert.ok(item.verificationProof.ledgerHash.startsWith('sample-blueprint:'));
     assert.ok(item.verificationProof.verifiedDealsCount > 0);
     assert.ok(item.metrics.maxDrawdownPct > 0);
+    assert.equal(forbiddenBrokerServers.includes(item.verificationProof.brokerServer), false);
   }
 });
 

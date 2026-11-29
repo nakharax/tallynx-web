@@ -224,6 +224,17 @@ export const RouteSkeletonScreen: React.FC<RouteSkeletonScreenProps> = ({
             <div className="h-72 w-full animate-pulse rounded-2xl border border-hairline bg-canvas dark:border-neutral-800 dark:bg-[#1B1E21]" />
           </div>
         )}
+
+        {cfg.variant === 'legal-document' && (
+          <div className="max-w-3xl space-y-5">
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                className="h-36 animate-pulse rounded-2xl border border-hairline bg-canvas p-5 dark:border-neutral-800 dark:bg-[#1B1E21]"
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

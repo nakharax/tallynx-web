@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export const CONSENT_STORAGE_KEY = 'tallynx.consent.v1';
+export const CONSENT_STORAGE_NAME = 'tallynx.consent.v1';
 export const CONSENT_CHANGE_EVENT = 'tallynx:consent-change';
 
 export interface ConsentPreferences {
@@ -42,7 +42,7 @@ export function readConsentPreferences(): ConsentPreferences {
     return { ...DEFAULT_CONSENT_PREFERENCES };
   }
   try {
-    return parseConsentPreferences(window.localStorage.getItem(CONSENT_STORAGE_KEY));
+    return parseConsentPreferences(window.localStorage.getItem(CONSENT_STORAGE_NAME));
   } catch {
     return { ...DEFAULT_CONSENT_PREFERENCES };
   }
@@ -59,7 +59,7 @@ export function writeConsentPreferences(
 
   if (typeof window !== 'undefined') {
     try {
-      window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(normalized));
+      window.localStorage.setItem(CONSENT_STORAGE_NAME, JSON.stringify(normalized));
     } catch {
       // Storage may be unavailable in restricted or private browsing contexts.
     }
@@ -88,7 +88,7 @@ export function subscribeConsentPreferences(
   };
 
   const handleStorageEvent = (event: StorageEvent) => {
-    if (event.key === CONSENT_STORAGE_KEY || event.key === null) {
+    if (event.key === CONSENT_STORAGE_NAME || event.key === null) {
       listener(readConsentPreferences());
     }
   };

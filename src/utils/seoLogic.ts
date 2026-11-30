@@ -264,6 +264,34 @@ const ROUTE_SEO_REGISTRY: Record<AppRoutePath, StaticRouteCopy> = {
       keywords: ['คำเตือนความเสี่ยง TallyNX', 'ผลจำลองการเทรด', 'ประกาศเครื่องหมายการค้า'],
     },
   },
+  '/pricing': {
+    en: {
+      title: 'TallyNX Pricing — FREE, PRO & LIFETIME Desk Licenses',
+      description:
+        'Compare TallyNX Desk entitlements across FREE ($0), PRO (GHR-PRO-*), and LIFETIME (GHR-LIFE-*). Non-custodial MT5 risk tools with PRO and LIFETIME pricing TBA.',
+      keywords: [
+        'TallyNX Pricing',
+        'TallyNX Desk License',
+        'GHR-PRO',
+        'GHR-LIFE',
+        'MT5 Risk Software',
+      ],
+      ogImageAlt: 'TallyNX Desk pricing tiers — FREE, PRO, and LIFETIME',
+    },
+    th: {
+      title: 'ราคาและแพ็กเกจ TallyNX — สิทธิ์ใช้งาน FREE, PRO และ LIFETIME',
+      description:
+        'เปรียบเทียบสิทธิ์ใช้งาน TallyNX Desk ทั้ง FREE (ฟรี), PRO (GHR-PRO-*) และ LIFETIME (GHR-LIFE-*) ซอฟต์แวร์คุมความเสี่ยง MT5 แบบไม่ถือเงิน โดย PRO และ LIFETIME รอประกาศราคา',
+      keywords: [
+        'ราคา TallyNX',
+        'แพ็กเกจ TallyNX Desk',
+        'GHR-PRO',
+        'GHR-LIFE',
+        'สิทธิ์ใช้งานถาวร',
+      ],
+      ogImageAlt: 'แพ็กเกจและสิทธิ์ใช้งาน TallyNX Desk — FREE, PRO และ LIFETIME',
+    },
+  },
 };
 
 export function getSeoMetadataForRoute(
@@ -476,14 +504,65 @@ export function buildOrganizationStructuredData(
   };
 }
 
+/**
+ * Builds Schema.org WebApplication JSON-LD for /pricing without inventing paid prices
+ * (PRO and LIFETIME remain explicitly TBA / PreOrder until checkout opens).
+ */
+export function buildPricingStructuredData(
+  origin?: string
+): Record<string, unknown> {
+  const safeOrigin = normalizeOrigin(origin);
+  const pricingUrl = `${safeOrigin}/pricing`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'TallyNX Trading OS — Licensing & Entitlements',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'All',
+    inLanguage: ['en', 'th'],
+    url: pricingUrl,
+    image: `${safeOrigin}${OG_IMAGE_PATH}`,
+    description:
+      'Compare TallyNX Desk entitlements across FREE ($0), PRO (GHR-PRO-*), and LIFETIME (GHR-LIFE-*). Non-custodial MT5 risk tools with PRO and LIFETIME pricing TBA.',
+    offers: [
+      {
+        '@type': 'Offer',
+        name: 'TallyNX FREE',
+        price: '0',
+        priceCurrency: 'USD',
+        availability: 'https://schema.org/InStock',
+        url: pricingUrl,
+      },
+      {
+        '@type': 'Offer',
+        name: 'TallyNX PRO (GHR-PRO-*)',
+        description: 'Monthly or Annual cadence — Pricing TBA (Early Access)',
+        availability: 'https://schema.org/PreOrder',
+        url: `${safeOrigin}/onboarding`,
+      },
+      {
+        '@type': 'Offer',
+        name: 'TallyNX LIFETIME (GHR-LIFE-*)',
+        description: 'One-Time License — Pricing TBA (Early Access)',
+        availability: 'https://schema.org/PreOrder',
+        url: `${safeOrigin}/onboarding`,
+      },
+    ],
+  };
+}
+
 export function buildStructuredDataForRoute(
   path: AppRoutePath,
   origin?: string,
   marketplaceItems: DeskIdeaItem[] = DESK_IDEAS_CATALOG
 ): Record<string, unknown> {
-  return path === '/marketplace'
-    ? buildMarketplaceStructuredData(marketplaceItems, origin)
-    : buildWebApplicationStructuredData(origin);
+  if (path === '/marketplace') {
+    return buildMarketplaceStructuredData(marketplaceItems, origin);
+  }
+  if (path === '/pricing') {
+    return buildPricingStructuredData(origin);
+  }
+  return buildWebApplicationStructuredData(origin);
 }
 
 function escapeHtmlAttr(value: string): string {

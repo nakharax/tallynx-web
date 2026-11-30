@@ -5,9 +5,12 @@ import {
   Calculator,
   ChartNoAxesColumnDecreasing,
   ChartPie,
+  CheckCircle2,
+  ExternalLink,
   FileSearch,
   Store,
   ShieldCheck,
+  Tag,
   Timer,
 } from 'lucide-react';
 import { InstantRiskCalculator } from './InstantRiskCalculator';
@@ -23,6 +26,11 @@ import {
   OnboardingTransferState,
   buildDeskHandoffUrl,
 } from '../utils/onboardingLogic';
+import {
+  getPricingPageCopy,
+  getPricingTiers,
+  resolveTierCtaTarget,
+} from '../utils/pricingLogic';
 
 const loadAutopsyPreviewCard = () => import('./PropAutopsyPreviewCard');
 const PropAutopsyPreviewCard = React.lazy(loadAutopsyPreviewCard);
@@ -124,6 +132,8 @@ export const LandingOverview: React.FC<LandingOverviewProps> = React.memo(({
     }),
     [hasCustomTransferState, transferState, lang, theme]
   );
+  const pricingCopy = React.useMemo(() => getPricingPageCopy(lang), [lang]);
+  const pricingTiers = React.useMemo(() => getPricingTiers(lang, 'monthly'), [lang]);
   const toolTabs = React.useMemo(() => [
     { id: 'calculator', label: isTh ? '10 วิ · เช็ก Lot และเพดานขาดทุน' : '10s Lot & Daily-DD Shield', Icon: Calculator },
     { id: 'autopsy', label: isTh ? '30 วิ · ผ่า Statement' : '30s Statement Autopsy', Icon: FileSearch },
@@ -541,6 +551,141 @@ export const LandingOverview: React.FC<LandingOverviewProps> = React.memo(({
                 </div>
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Compact Pricing Summary Band */}
+      <section
+        id="pricing-summary"
+        aria-labelledby="landing-pricing-heading"
+        data-testid="landing-pricing-summary"
+        className="perf-defer-section border-b border-hairline py-10 lg:py-12"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col gap-4 border-b border-hairline pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl">
+              <div className="text-xs font-semibold text-focus">
+                {pricingCopy.homepageEyebrow}
+              </div>
+              <h2
+                id="landing-pricing-heading"
+                className="mt-1.5 font-display text-2xl font-bold tracking-[-0.02em] text-[#141618] sm:text-3xl dark:text-[#F8F6F0] text-balance"
+              >
+                {pricingCopy.homepageTitle}
+              </h2>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+                {pricingCopy.homepageSubtitle}
+              </p>
+            </div>
+
+            <a
+              href="/pricing"
+              data-testid="landing-pricing-view-all"
+              onClick={(event) => {
+                if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                event.preventDefault();
+                onNavigate('/pricing');
+              }}
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-focus hover:underline whitespace-nowrap"
+            >
+              <Tag aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>{pricingCopy.homepageViewAllLabel}</span>
+              <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
+            </a>
+          </div>
+
+          <div className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-3">
+            {pricingTiers.map((tier) => {
+              const target = resolveTierCtaTarget(tier.id, deskLaunchUrl);
+              const isPro = tier.id === 'pro';
+              const isLifetime = tier.id === 'lifetime';
+
+              return (
+                <div
+                  key={tier.id}
+                  data-testid={`landing-pricing-card-${tier.id}`}
+                  className={`desk-panel flex flex-col justify-between p-5 transition-colors ${
+                    tier.highlighted ? 'border-focus/80 ring-1 ring-focus/20' : 'hover:border-focus/60'
+                  }`}
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span className="font-mono font-bold tracking-wider text-focus">
+                        {tier.code}
+                      </span>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold ${
+                          isPro
+                            ? 'border-focus/35 bg-focus/10 text-focus'
+                            : isLifetime
+                              ? 'border-positive/35 bg-positive/10 text-positive'
+                              : 'border-hairline bg-canvas text-muted'
+                        }`}
+                      >
+                        {isPro ? (isTh ? 'รอประกาศราคา' : 'Pricing TBA') : tier.badge}
+                      </span>
+                    </div>
+
+                    <div className="mt-3 flex items-baseline justify-between gap-2">
+                      <div className="font-display text-2xl font-bold tracking-tight text-ink tabular-nums">
+                        {tier.priceLabel}
+                      </div>
+                      {tier.licenseKeyPrefix && (
+                        <code className="rounded border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[10px] font-bold text-muted">
+                          {tier.licenseKeyPrefix}
+                        </code>
+                      )}
+                    </div>
+
+                    <p className="mt-1 text-xs text-muted">{tier.priceSubtext}</p>
+
+                    <ul className="mt-4 space-y-2 border-t border-hairline pt-3.5 text-xs text-ink">
+                      {tier.features.slice(0, 3).map((feature) => (
+                        <li key={feature} className="flex items-start gap-2 leading-snug">
+                          <CheckCircle2
+                            aria-hidden="true"
+                            className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
+                              isPro ? 'text-focus' : 'text-positive'
+                            }`}
+                          />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="mt-4 border-t border-hairline pt-3">
+                    {target.external ? (
+                      <a
+                        href={target.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-testid={`landing-pricing-cta-${tier.id}`}
+                        className="inline-flex items-center justify-between w-full text-xs font-semibold text-focus hover:underline"
+                      >
+                        <span>{tier.ctaLabel}</span>
+                        <ExternalLink aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                      </a>
+                    ) : (
+                      <a
+                        href={target.href}
+                        data-testid={`landing-pricing-cta-${tier.id}`}
+                        onClick={(event) => {
+                          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                          event.preventDefault();
+                          onNavigate(target.href);
+                        }}
+                        className="inline-flex items-center justify-between w-full text-xs font-semibold text-focus hover:underline"
+                      >
+                        <span>{tier.ctaLabel}</span>
+                        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

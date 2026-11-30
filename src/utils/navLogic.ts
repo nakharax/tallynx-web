@@ -7,6 +7,7 @@ export const CORE_APP_ROUTES = [
   '/analytics',
   '/infrastructure',
   '/marketplace',
+  '/pricing',
   '/onboarding',
 ] as const;
 
@@ -29,7 +30,7 @@ export type NavDropdownItem = {
   id: string;
   title: string;
   description: string;
-  iconKey: 'shield' | 'layers' | 'layout' | 'store' | 'external' | 'barChart' | 'sandbox' | 'rocket';
+  iconKey: 'shield' | 'layers' | 'layout' | 'store' | 'tag' | 'external' | 'barChart' | 'sandbox' | 'rocket';
 } & (
   | { href: AppRoutePath; external?: false }
   | { href: string; external: true }
@@ -189,6 +190,7 @@ const SKELETON_VARIANT_BY_ROUTE = {
   '/analytics': 'analytics-dashboard',
   '/infrastructure': 'comparison-split',
   '/marketplace': 'marketplace-grid',
+  '/pricing': 'pricing-tiers',
   '/onboarding': 'onboarding-funnel',
   '/privacy': 'legal-document',
   '/terms': 'legal-document',
@@ -262,6 +264,13 @@ const NAV_CATEGORIES_BY_LANG: Record<Language, NavCategory[]> = {
           iconKey: 'store',
         },
         {
+          id: 'pricing',
+          title: 'Pricing',
+          description: 'Compare FREE, PRO (GHR-PRO-*), and LIFETIME (GHR-LIFE-*) Desk tiers',
+          href: '/pricing',
+          iconKey: 'tag',
+        },
+        {
           id: 'onboarding',
           title: '5-Step Onboarding',
           description: 'Configure your risk limits and carry them into Desk',
@@ -331,6 +340,13 @@ const NAV_CATEGORIES_BY_LANG: Record<Language, NavCategory[]> = {
           description: 'เลือกดูเซ็ตอัปและเครื่องมือของชุมชนที่ผ่านการตรวจสอบ',
           href: '/marketplace',
           iconKey: 'store',
+        },
+        {
+          id: 'pricing',
+          title: 'ราคาและสิทธิ์ใช้งาน',
+          description: 'เทียบแพ็กเกจ FREE, PRO (GHR-PRO-*) และ LIFETIME (GHR-LIFE-*)',
+          href: '/pricing',
+          iconKey: 'tag',
         },
         {
           id: 'onboarding',

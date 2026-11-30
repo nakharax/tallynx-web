@@ -20,12 +20,12 @@ import {
 import { getDictionary } from './i18n';
 
 const expectedCoreRoutes = [
-  '/', '/sandbox', '/workspace', '/analytics', '/infrastructure', '/marketplace', '/onboarding',
+  '/', '/sandbox', '/workspace', '/analytics', '/infrastructure', '/marketplace', '/pricing', '/onboarding',
 ];
 const expectedLegalRoutes = ['/privacy', '/terms', '/disclaimer'];
 const expectedAllRoutes = [...expectedCoreRoutes, ...expectedLegalRoutes];
 
-test('two localized navigation categories cover the seven core routes and VALID_APP_ROUTES includes legal center', () => {
+test('two localized navigation categories cover the eight core routes and VALID_APP_ROUTES includes legal center', () => {
   assert.deepEqual(CORE_APP_ROUTES, expectedCoreRoutes);
   assert.deepEqual(LEGAL_APP_ROUTES, expectedLegalRoutes);
   assert.deepEqual(VALID_APP_ROUTES, expectedAllRoutes);
@@ -101,7 +101,7 @@ test('route context resolves active category and wraps cleanly within core and l
 test('all route loading layouts use the current route title and status in both languages', () => {
   const variants = [
     'hero-split', 'live-sandbox', 'workspace-showcase', 'analytics-dashboard',
-    'comparison-split', 'marketplace-grid', 'onboarding-funnel',
+    'comparison-split', 'marketplace-grid', 'pricing-tiers', 'onboarding-funnel',
     'legal-document', 'legal-document', 'legal-document',
   ];
   VALID_APP_ROUTES.forEach((route, index) => {

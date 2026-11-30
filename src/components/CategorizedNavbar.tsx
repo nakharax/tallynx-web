@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
   BarChart3,
   Store,
+  Tag,
   MessageSquare,
   Activity,
   Rocket,
@@ -65,6 +66,8 @@ export function renderNavIcon(iconKey: NavDropdownItem['iconKey'], isActive = fa
       return <BarChart3 className={cls} />;
     case 'store':
       return <Store className={cls} />;
+    case 'tag':
+      return <Tag className={cls} />;
     case 'sandbox':
       return <Activity className={cls} />;
     case 'rocket':
@@ -206,7 +209,8 @@ export const CategorizedNavbar: React.FC<CategorizedNavbarProps> = React.memo(({
         >
           {categories.map((cat) => {
             const isOpen = openCategory === cat.id;
-            const isActiveCat = isCategoryActive(cat, currentPath);
+            const isActiveCat =
+              isCategoryActive(cat, currentPath) && currentPath !== '/pricing';
             return (
               <div
                 key={cat.id}
@@ -306,10 +310,61 @@ export const CategorizedNavbar: React.FC<CategorizedNavbarProps> = React.memo(({
               </div>
             );
           })}
+
+          <a
+            href="/pricing"
+            data-testid="nav-link-pricing"
+            aria-current={currentPath === '/pricing' ? 'page' : undefined}
+            onMouseEnter={() => onPrefetchRoute?.('/pricing')}
+            onFocus={() => onPrefetchRoute?.('/pricing')}
+            onClick={(e) => {
+              if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              setOpenCategory(null);
+              setPinnedCategory(null);
+              setMobileMenuOpen(false);
+              onNavigate('/pricing');
+            }}
+            className={`relative inline-flex h-9 items-center rounded px-2 text-xs 2xl:px-3 2xl:text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 ${
+              currentPath === '/pricing'
+                ? 'font-semibold text-[#141618] dark:text-white'
+                : 'text-[#2B2D2F] hover:bg-neutral-100/70 hover:text-[#141618] dark:text-neutral-400 dark:hover:bg-neutral-900/70 dark:hover:text-white'
+            }`}
+          >
+            <span>{isTh ? 'ราคา' : 'Pricing'}</span>
+            {currentPath === '/pricing' && (
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-2 -bottom-[11px] h-[2px] rounded-full bg-focus"
+              />
+            )}
+          </a>
         </nav>
 
         {/* Right: Clean Utility Controls + Primary CTA */}
         <div className="flex min-w-0 items-center justify-end gap-0.5 whitespace-nowrap sm:gap-1.5">
+          <a
+            href="/pricing"
+            data-testid="nav-link-pricing-tablet"
+            aria-current={currentPath === '/pricing' ? 'page' : undefined}
+            onMouseEnter={() => onPrefetchRoute?.('/pricing')}
+            onFocus={() => onPrefetchRoute?.('/pricing')}
+            onClick={(e) => {
+              if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+              e.preventDefault();
+              setOpenCategory(null);
+              setPinnedCategory(null);
+              setMobileMenuOpen(false);
+              onNavigate('/pricing');
+            }}
+            className={`hidden md:inline-flex xl:hidden h-8 items-center rounded-lg px-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              currentPath === '/pricing'
+                ? 'bg-focus/10 text-focus'
+                : 'text-[#2B2D2F] hover:bg-neutral-100/80 hover:text-[#141618] dark:text-neutral-300 dark:hover:bg-neutral-800/70 dark:hover:text-white'
+            }`}
+          >
+            {isTh ? 'ราคา' : 'Pricing'}
+          </a>
           {onOpenCommandPalette && (
             <button
               type="button"

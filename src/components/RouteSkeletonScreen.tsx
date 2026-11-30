@@ -203,6 +203,37 @@ export const RouteSkeletonScreen: React.FC<RouteSkeletonScreenProps> = ({
           </div>
         )}
 
+        {cfg.variant === 'pricing-tiers' && (
+          <div className="space-y-8">
+            <div className="flex items-center justify-between gap-4">
+              <div className="h-10 w-52 animate-pulse rounded-xl bg-neutral-200 dark:bg-neutral-800" />
+              <div className="h-4 w-48 animate-pulse rounded bg-neutral-100 dark:bg-neutral-900" />
+            </div>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {[0, 1, 2].map((i) => (
+                <div
+                  key={i}
+                  className="h-96 animate-pulse space-y-4 rounded-2xl border border-hairline bg-canvas p-6 dark:border-neutral-800 dark:bg-[#1B1E21]"
+                >
+                  <div className="flex justify-between">
+                    <div className="h-4 w-16 rounded bg-focus/20" />
+                    <div className="h-5 w-28 rounded-full bg-neutral-200 dark:bg-neutral-800" />
+                  </div>
+                  <div className="h-10 w-36 rounded bg-neutral-200 dark:bg-neutral-800" />
+                  <div className="h-14 w-full rounded-xl bg-neutral-100 dark:bg-neutral-900" />
+                  <div className="space-y-2.5 pt-2">
+                    <div className="h-3.5 w-full rounded bg-neutral-200/60 dark:bg-neutral-800/60" />
+                    <div className="h-3.5 w-5/6 rounded bg-neutral-200/60 dark:bg-neutral-800/60" />
+                    <div className="h-3.5 w-4/5 rounded bg-neutral-200/60 dark:bg-neutral-800/60" />
+                  </div>
+                  <div className="h-11 w-full rounded-xl bg-neutral-200 dark:bg-neutral-800" />
+                </div>
+              ))}
+            </div>
+            <div className="h-72 w-full animate-pulse rounded-2xl border border-hairline bg-canvas dark:border-neutral-800 dark:bg-[#1B1E21]" />
+          </div>
+        )}
+
         {cfg.variant === 'onboarding-funnel' && (
           <div className="space-y-8">
             <div className="flex flex-wrap gap-3">

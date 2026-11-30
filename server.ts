@@ -642,7 +642,7 @@ app.get('/sitemap.xml', (req, res) => {
     <loc>${escapeXml(`${origin}${route}`)}</loc>
     <lastmod>${lastmod}</lastmod>
     <changefreq>${route === '/' ? 'daily' : route === '/privacy' || route === '/terms' || route === '/disclaimer' ? 'monthly' : 'weekly'}</changefreq>
-    <priority>${route === '/' ? '1.0' : route === '/sandbox' || route === '/marketplace' ? '0.9' : route === '/privacy' || route === '/terms' || route === '/disclaimer' ? '0.5' : '0.8'}</priority>
+    <priority>${route === '/' ? '1.0' : route === '/sandbox' || route === '/marketplace' || route === '/pricing' ? '0.9' : route === '/privacy' || route === '/terms' || route === '/disclaimer' ? '0.5' : '0.8'}</priority>
   </url>`
     )
     .join('\n');

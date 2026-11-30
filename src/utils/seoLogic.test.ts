@@ -4,6 +4,7 @@ import {
   getSeoMetadataForRoute,
   buildMarketplaceStructuredData,
   buildOrganizationStructuredData,
+  buildPricingStructuredData,
   buildWebApplicationStructuredData,
   buildStructuredDataForRoute,
   buildBreadcrumbStructuredData,
@@ -175,7 +176,34 @@ test('SSR uses the canonical, language alternate, and raster og-share.jpg URL fo
   }
 });
 
-test('the noscript navigation links to exactly the seven core pages and retains the language', () => {
+test('pricing route returns localized metadata and TBA-safe WebApplication offers JSON-LD', () => {
+  const enMeta = getSeoMetadataForRoute('/pricing', 'en', origin);
+  assert.ok(enMeta.title.length >= 30 && enMeta.title.length <= 60);
+  assert.ok(enMeta.description.length >= 120 && enMeta.description.length <= 160);
+  assert.equal(enMeta.canonicalUrl, `${origin}/pricing`);
+  assert.match(enMeta.description, /TBA/i);
+
+  const thMeta = getSeoMetadataForRoute('/pricing', 'th', origin);
+  assert.match(thMeta.title, /[\u0E00-\u0E7F]/);
+  assert.match(thMeta.description, /รอประกาศราคา/);
+
+  const pricingSchema = buildPricingStructuredData(origin) as {
+    '@type': string;
+    url: string;
+    offers: Array<{ '@type': string; name: string; price?: string; availability: string; url: string }>;
+  };
+  assert.deepEqual(buildStructuredDataForRoute('/pricing', origin), pricingSchema);
+  assert.equal(pricingSchema['@type'], 'WebApplication');
+  assert.equal(pricingSchema.url, `${origin}/pricing`);
+  assert.equal(pricingSchema.offers.length, 3);
+  assert.equal(pricingSchema.offers[0].price, '0');
+  assert.equal(pricingSchema.offers[1].price, undefined);
+  assert.equal(pricingSchema.offers[2].price, undefined);
+  assert.equal(pricingSchema.offers[1].url, `${origin}/onboarding`);
+  assert.equal(pricingSchema.offers[2].url, `${origin}/onboarding`);
+});
+
+test('the noscript navigation links to exactly the eight core pages and retains the language', () => {
   for (const lang of languages) {
     const html = renderSsrNoscriptNavigation('/workspace', lang, origin);
     const links = [...html.matchAll(/href="([^"]+)"/g)].map((match) => new URL(match[1]));

@@ -38,7 +38,12 @@ export function buildCommandPaletteItems(
       badge: item.href,
       href: item.href,
       iconKey: item.iconKey,
-      keywords: item.href === '/' ? 'home landing index หน้าหลัก risk shield statement autopsy' : '',
+      keywords:
+        item.href === '/'
+          ? 'home landing index หน้าหลัก risk shield statement autopsy'
+          : item.href === '/pricing'
+            ? 'pricing plans tiers license free pro lifetime ghr-pro ghr-life ราคา แพ็กเกจ สิทธิ์ใช้งาน ไลเซนส์'
+            : '',
     }))
   );
 

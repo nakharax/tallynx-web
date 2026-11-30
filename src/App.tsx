@@ -90,12 +90,18 @@ const LegalDocumentSection = lazy(() =>
     default: m.LegalDocumentSection,
   }))
 );
+const PricingSection = lazy(() =>
+  import('./components/PricingSection').then((m) => ({
+    default: m.PricingSection,
+  }))
+);
 
 const PREFETCH_BY_ROUTE: Record<Exclude<AppRoutePath, '/'>, () => Promise<unknown>> = {
   '/infrastructure': () => import('./components/ColumnInfrastructure'),
   '/workspace': () => import('./components/WorkspaceShowcase'),
   '/sandbox': () => import('./components/LiveSandboxSection'),
   '/marketplace': () => import('./components/DeskMarketplaceSection'),
+  '/pricing': () => import('./components/PricingSection'),
   '/analytics': () => import('./components/AnalyticsDashboardSection'),
   '/onboarding': () => import('./components/OnboardingFunnelSection'),
   '/privacy': () => import('./components/LegalDocumentSection'),
@@ -478,6 +484,15 @@ export default function App() {
         );
       case '/marketplace':
         return <DeskMarketplaceSection lang={lang} />;
+      case '/pricing':
+        return (
+          <PricingSection
+            lang={lang}
+            isDark={isDark}
+            deskLaunchUrl={deskLaunchUrl('pricing_free_cta')}
+            onNavigate={handleNavigate}
+          />
+        );
       case '/analytics':
         return <AnalyticsDashboardSection lang={lang} isDark={isDark} />;
       case '/onboarding':
